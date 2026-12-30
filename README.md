@@ -67,3 +67,7 @@ Data extraction and processing of large cricket datasets.
 Application of statistical and probability-based methods for score prediction.
 
 Writing reusable classes and functions for performance metrics and venue stats.
+
+🧮 Bayesian model (Milestone C4)
+
+See `bayes_ipl/README.md`: a hierarchical, partially pooled ball-outcome model with a held-out-by-date comparison against historical averages, plus a one-command ball-by-ball scorecard (`cd bayes_ipl && uv run ipl-bayes scorecard`). Result: it beats raw historical averages clearly and a flat league average narrowly.
