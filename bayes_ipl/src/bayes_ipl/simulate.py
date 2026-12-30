@@ -11,6 +11,7 @@ from .data import CLASSES, DATASETS
 from .model import BayesModel
 
 RUNS = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 6}
+NO_BALL_COUNT = ("wides", "noballs")  # bowled again; byes and leg-byes are legal deliveries
 W, X = CLASSES.index("wicket"), CLASSES.index("extra")
 
 
@@ -37,10 +38,21 @@ def run_out_share(train: pd.DataFrame) -> float:
     return float((kinds == "run out").mean()) if len(kinds) else 0.0
 
 
+def extras_table(train: pd.DataFrame) -> tuple[list[tuple[str, int, int]], np.ndarray]:
+    """Observed (type, extra runs, bat runs) for the "extra" class and their frequencies."""
+    d = train[(train["y"] == X) & (train["extra_type"] != "penalty")]
+    c = d.groupby(["extra_type", "extras_run", "batsman_run"]).size()
+    if not len(c):
+        return [("wides", 1, 0)], np.ones(1)
+    return [(t, int(e), int(b)) for t, e, b in c.index], (c / c.sum()).to_numpy()
+
+
 def simulate_innings(model: BayesModel, team: str, xi: list[str], bowlers: list[str],
                      rng: np.random.Generator, target: int | None = None,
-                     run_outs: float = 0.0) -> Innings:
-    """``run_outs``: chance that a wicket is a run-out. The striker is always the one out."""
+                     run_outs: float = 0.0, extras=None) -> Innings:
+    """``run_outs``: chance that a wicket is a run-out. The striker is always the one out.
+    ``extras``: an ``extras_table``; without it every extra is a one-run wide."""
+    kinds, freq = extras if extras is not None else ([("wides", 1, 0)], np.ones(1))
     inn = Innings(team)
     inn.bat = {p: {"runs": 0, "balls": 0, "4s": 0, "6s": 0, "out": ""} for p in xi}
     inn.bowl = {b: {"balls": 0, "runs": 0, "wkts": 0} for b in bowlers}
@@ -57,8 +69,23 @@ def simulate_innings(model: BayesModel, team: str, xi: list[str], bowlers: list[
             if key not in pcache:
                 pcache[key] = model.predict_pairs([striker], [bowler])[0]
             k = int(rng.choice(len(CLASSES), p=pcache[key]))
-            if k == X:  # wide/no-ball/bye approximated as 1 run, ball not counted
-                inn.runs += 1; inn.extras += 1; inn.bowl[bowler]["runs"] += 1
+            if k == X:
+                kind, ex, bat = kinds[int(rng.choice(len(kinds), p=freq))]
+                inn.runs += ex + bat; inn.extras += ex
+                inn.bat[striker]["runs"] += bat  # only a no-ball can also have bat runs
+                inn.bat[striker]["4s"] += int(bat == 4)
+                inn.bat[striker]["6s"] += int(bat == 6)
+                if kind in NO_BALL_COUNT:
+                    inn.bowl[bowler]["runs"] += ex + bat
+                    ran = ex - 1 + bat  # the first run is the penalty, not a run between wickets
+                    inn.bat[striker]["balls"] += int(kind == "noballs")
+                else:  # bye or leg-bye: legal ball, runs not charged to the bowler
+                    ran = ex
+                    legal += 1; inn.balls += 1
+                    inn.bat[striker]["balls"] += 1
+                    inn.bowl[bowler]["balls"] += 1
+                if ran % 2:
+                    striker, non = non, striker
             else:
                 legal += 1; inn.balls += 1
                 inn.bat[striker]["balls"] += 1
@@ -103,18 +130,24 @@ def format_innings(inn: Innings) -> str:
 
 def lineups(match_id: int):
     m = pd.read_csv(DATASETS / "IPL_Matches_2008_2022.csv")
-    r = m[m["ID"] == match_id].iloc[0]
-    return (r["Team1"], ast.literal_eval(r["Team1Players"]),
-            r["Team2"], ast.literal_eval(r["Team2Players"]), r["Venue"], r["Date"])
+    rows = m[m["ID"] == match_id]
+    if rows.empty:
+        raise SystemExit(f"No match with ID {match_id} in the 2008-2022 data.")
+    r = rows.iloc[0]
+    sides = [(r["Team1"], ast.literal_eval(r["Team1Players"])),
+             (r["Team2"], ast.literal_eval(r["Team2Players"]))]
+    # The side that batted first, from the toss.
+    if (r["TossWinner"] == r["Team1"]) != (r["TossDecision"] == "bat"):
+        sides.reverse()
+    return (*sides[0], *sides[1], r["Venue"], r["Date"])
 
 
 def simulate_match(model: BayesModel, train: pd.DataFrame, match_id: int, seed: int) -> str:
     t1, xi1, t2, xi2, venue, date = lineups(match_id)
     rng = np.random.default_rng(seed)
-    ro = run_out_share(train)
-    a = simulate_innings(model, t1, xi1, pick_bowlers(xi2, train), rng, run_outs=ro)
-    b = simulate_innings(model, t2, xi2, pick_bowlers(xi1, train), rng, target=a.runs + 1,
-                         run_outs=ro)
+    kw = {"run_outs": run_out_share(train), "extras": extras_table(train)}
+    a = simulate_innings(model, t1, xi1, pick_bowlers(xi2, train), rng, **kw)
+    b = simulate_innings(model, t2, xi2, pick_bowlers(xi1, train), rng, target=a.runs + 1, **kw)
     if b.runs > a.runs:
         res = f"{t2} won by {10 - b.wickets} wickets"
     elif a.runs > b.runs:

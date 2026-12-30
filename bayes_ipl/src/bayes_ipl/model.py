@@ -109,6 +109,11 @@ def fit(train: pd.DataFrame, warmup: int = 300, draws: int = 200, seed: int = 0,
         chain = s[name][None]  # (1 chain, draws, K-1); R-hat is the split-chain version
         conv[name] = {"min_ess": float(np.min(effective_sample_size(chain))),
                       "max_split_rhat": float(np.max(split_gelman_rubin(chain)))}
+    for name in ("z_bat", "z_bowl"):  # thousands of player effects: report the weak tail
+        ess = np.asarray(effective_sample_size(s[name][None])).ravel()
+        rhat = np.asarray(split_gelman_rubin(s[name][None])).ravel()
+        conv[name] = {"p5_ess": float(np.nanpercentile(ess, 5)),
+                      "p99_split_rhat": float(np.nanpercentile(rhat, 99))}
     diag = {"convergence": conv,
         "n_balls": len(train), "n_pairs": len(agg), "n_batters": len(batters),
         "n_bowlers": len(bowlers), "divergences": int(np.sum(extra["diverging"])),

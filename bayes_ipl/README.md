@@ -41,9 +41,27 @@ Expanding-window, split by date: train on everything before 1 Jan of the test ye
 - Bayes − smoothed average: −0.0011 (CI −0.0019 to −0.0004). Statistically detectable, practically negligible: **most of the benefit comes from shrinking toward the league rate, which a one-line add-k average also does.** The hierarchical model's extra value here is a learned shrinkage strength and posterior uncertainty, not much extra accuracy.
 - Bayes − league: −0.0143 (CI −0.0163 to −0.0125). Real but under 1%: player identity explains little of ball-by-ball noise.
 - Calibration: differences are small and not consistent. Pooled ECE favours Bayes, but in 2022 the league average is better calibrated (0.0116 vs 0.0148) and the pooled figure is lower than every per-fold figure (binning effect). No CI on ECE; treat calibration as "comparable", not "better".
-- Sampler: 1 chain, 1000 warmup / 800 draws, 0 divergences; hyperparameter split-R-hat <= 1.02 and minimum ESS 84-188 per fold. Adequate for means, thin for tails. (An earlier 500/300 run had R-hat up to 1.26 and ESS 14; log loss was the same to 3 decimals.)
+- Sampler: 1 chain, 1000 warmup / 800 draws, 0 divergences; hyperparameter split-R-hat <= 1.02 and minimum ESS 84-188 per fold. Player effects converged better (5th-percentile ESS 649 or more, split-R-hat 1.01 or less). Adequate for means, thin for tails. (An earlier 500/300 run had R-hat up to 1.26 and ESS 14; log loss was the same to 3 decimals.)
 
-Limitations: no venue, innings, over-phase, or match-state effects; player effects are static within the window; the raw "historical average" baseline is an *interpretation* of the original simulator as ball probabilities (the simulator itself works with team totals, not ball rates), so the 0.067 gap overstates the practical gain and the smoothed baseline is the fair comparison; unseen players are set to z=0 (the model's median player, softmax(alpha)), not averaged over z~N(0,1), which probably understates rare outcomes for newcomers (7-11% of test balls have an unseen batter); one chain only; extras are simulated as +1 run off a non-counted ball; every wicket is printed as "b bowler" (run-outs included); bootstrap blocks are not aligned to matches; the simulator picks the top-5 bowlers by training volume with simple rotation, not real captaincy.
+Limitations: no venue, innings, over-phase, or match-state effects; player effects are static within the window; the raw "historical average" baseline is an *interpretation* of the original simulator as ball probabilities (the simulator itself works with team totals, not ball rates), so the 0.067 gap overstates the practical gain and the smoothed baseline is the fair comparison; unseen players are set to z=0 (the model's median player, softmax(alpha)), not averaged over z~N(0,1), which probably understates rare outcomes for newcomers (7-11% of test balls have an unseen batter); one chain only; wickets off wides and no-balls (47 of about 11,100) count as legal balls; the striker is always the one run out; bootstrap blocks are not aligned to matches; the simulator picks the top-5 bowlers by training volume with simple rotation, not real captaincy.
+
+## Do simulated totals look like real ones?
+
+Partly. Fit on seasons before 2022, then 20 simulated first innings for each of the 74 matches of 2022
+(`uv run python scripts/totals_check.py`):
+
+| First innings, 2022 | Simulated | Real |
+|---|---|---|
+| Runs | 158.3 | 171.1 (± 3.4) |
+| Spread (standard deviation) | 23.0 | 29.0 |
+| Wickets | 6.14 | 6.14 |
+| Extras | 7.7 | 9.2 |
+
+**Scores come out about 13 runs too low and too similar to each other.** Likely causes, not tested: the
+model averages over all seasons since 2008, and it ignores the venue and the stage of the innings.
+
+Wides and no-balls are bowled again and charged to the bowler. Byes and leg-byes are legal balls and are
+not. Their run values are drawn from the training data. The toss decides who bats first.
 
 ## Data provenance and redistribution
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from .data import load_balls, train_before
 from .simulate import lineups, simulate_match
 
 ARTIFACTS = Path(__file__).resolve().parents[2] / "artifacts"
+MODEL_VERSION = 1  # raise this when the model or the outcome classes change
 FINAL_2022 = 1312200  # Rajasthan Royals v Gujarat Titans, 2022 final
 
 
@@ -20,7 +22,9 @@ def cmd_scorecard(a):
     date = lineups(a.match_id)[-1]
     cutoff = pd.Timestamp(date)  # fit only on deliveries strictly before the match date
     train = train_before(df, cutoff, a.train_years or None)
-    path = ARTIFACTS / (f"posterior_{cutoff.date()}_{a.train_years}y_{a.warmup}w_{a.draws}d"
+    key = train[["batter", "bowler", "y"]].to_csv(index=False).encode()
+    data = hashlib.sha256(key).hexdigest()[:10]  # a changed CSV must not reuse an old fit
+    path = ARTIFACTS / (f"posterior_v{MODEL_VERSION}_{data}_{cutoff.date()}_{a.train_years}y_{a.warmup}w_{a.draws}d"
                         f"_s{a.fit_seed}.npz")
     if path.exists() and not a.refit:
         bm = model.BayesModel.load(path)

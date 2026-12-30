@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from bayes_ipl import baseline, evaluate, model, simulate
+from bayes_ipl import baseline, compare, evaluate, model, simulate
 from bayes_ipl.data import CLASSES, K, outcome_class, split_by_date
 
 
@@ -117,3 +117,38 @@ def test_smoothed_average_between_raw_and_league():
     sm = baseline.SmoothedAverage(30).fit(df)
     p = sm.predict(pd.DataFrame({"batter": ["RARE"], "bowler": ["X"]}))
     assert np.allclose(p.sum(), 1) and (p > 0).all()
+
+
+def test_byes_are_legal_balls_and_wides_are_not():
+    df = _balls(1500)
+    bm = model.fit(df, warmup=100, draws=50, seed=2)
+    xi = ["A", "B", "C", "RARE"] + [f"P{i}" for i in range(7)]
+    args = (bm, "T", xi, ["X", "Y", "P1", "P2", "P3"])
+    for kind in ("wides", "byes"):
+        inn = simulate.simulate_innings(*args, np.random.default_rng(5),
+                                        extras=([(kind, 1, 0)], np.ones(1)))
+        assert inn.extras > 0 and inn.balls <= 120
+        off_bat = sum(b["runs"] for b in inn.bat.values())
+        charged = sum(b["runs"] for b in inn.bowl.values())
+        assert inn.runs == off_bat + inn.extras
+        assert charged == (inn.runs if kind == "wides" else off_bat)
+        assert inn.balls == sum(b["balls"] for b in inn.bat.values())
+
+
+def test_toss_decides_who_bats_first(tmp_path, monkeypatch):
+    row = {"ID": 1, "Team1": "P", "Team2": "Q", "Team1Players": "['p']", "Team2Players": "['q']",
+           "Venue": "V", "Date": "2020-01-01"}
+    monkeypatch.setattr(simulate, "DATASETS", tmp_path)
+    for winner, choice, first in [("P", "bat", "P"), ("P", "field", "Q"),
+                                  ("Q", "bat", "Q"), ("Q", "field", "P")]:
+        pd.DataFrame([{**row, "TossWinner": winner, "TossDecision": choice}]).to_csv(
+            tmp_path / "IPL_Matches_2008_2022.csv", index=False)
+        assert simulate.lineups(1)[0] == first
+
+
+def test_tuning_with_one_training_year_is_refused():
+    import pytest
+    df = _balls(200)
+    one = df[df["year"] == df["year"].max()]
+    with pytest.raises(ValueError, match="two training years"):
+        compare.tune_prior_balls(one, 2030)

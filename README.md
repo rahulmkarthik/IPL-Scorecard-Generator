@@ -30,7 +30,8 @@ It clearly beats raw averages. Its lead over a simple smoothed average is real b
 
 ## Limits
 
-No venue, innings, phase-of-play or match-situation effects. The origin of the CSV files in
+Simulated first innings for 2022 average 158 runs; real ones averaged 171. Wickets match (6.1 each). The
+model has no venue, innings, phase-of-play or match-situation effects. The origin of the CSV files in
 `Datasets/` is not recorded; see the data section of the package README.
 
 ## The original project

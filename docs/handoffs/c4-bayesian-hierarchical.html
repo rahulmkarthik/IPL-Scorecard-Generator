@@ -24,4 +24,10 @@
 <li><b>Done:</b> package, evaluation, scorecard CLI, tests, READMEs, interim Opus review.</li>
 <li><b>Open:</b> Neon review (<code>~/dev/_playbook/scripts/agy_review.sh</code>) once quota resets; confirm CSV origins; human merge decision.</li>
 <li><b>Gotchas:</b> <code>uv sync --reinstall-package bayes-ipl</code> if the import fails; <code>mps-run</code> is a zsh function (use <code>zsh -ic</code>); venv and <code>artifacts/</code> are gitignored.</li></ul>
+<h2>Update 2026-12-30</h2><ul>
+<li>The Bayesian model is now the main simulator. The original code moved to <code>legacy/</code> with a list of its errors, so "the old code is untouched" above no longer holds.</li>
+<li>Second interim same-family review (Opus): PASS, 0 HIGH, 5 MEDIUM, all fixed: byes and leg-byes are legal balls, the toss sets the batting order, saved fits are tied to the data and model version, tuning refuses a single training year, player-effect convergence is reported.</li>
+<li>12 tests pass, ruff clean. The evaluation was re-run and its scores are unchanged.</li>
+<li>New check: simulated 2022 first innings average 158 runs against 171 in reality; wickets match.</li>
+<li>Still owed: the cross-family review.</li></ul>
 </body></html>

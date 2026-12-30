@@ -32,14 +32,15 @@ def outcome_class(df: pd.DataFrame) -> np.ndarray:
 
 def load_balls(datasets: Path | None = None) -> pd.DataFrame:
     """Ball-by-ball 2008-2022 joined to match dates. Columns: date, year, match_id, batter,
-    bowler, y (class index), kind (dismissal type, NaN if none). Sorted by date."""
+    bowler, y (class index), kind (dismissal type, NaN if none), extra_type, extras_run,
+    batsman_run. Sorted by date."""
     d = Path(datasets) if datasets else DATASETS
     balls = pd.read_csv(
         d / "IPL_Ball_by_Ball_2008_2022.csv",
         na_values=["NA"],
         keep_default_na=True,
         usecols=["ID", "innings", "overs", "ballnumber", "batter", "bowler", "extra_type",
-                 "batsman_run", "isWicketDelivery", "kind"],
+                 "batsman_run", "extras_run", "isWicketDelivery", "kind"],
     )
     matches = pd.read_csv(d / "IPL_Matches_2008_2022.csv", usecols=["ID", "Date"])
     balls = balls[balls["innings"].isin([1, 2])].merge(matches, on="ID", how="inner")
@@ -56,6 +57,9 @@ def load_balls(datasets: Path | None = None) -> pd.DataFrame:
             "bowler": balls["bowler"].astype(str),
             "y": outcome_class(balls),
             "kind": balls["kind"],
+            "extra_type": balls["extra_type"],
+            "extras_run": balls["extras_run"],
+            "batsman_run": balls["batsman_run"],
         }
     )
     return out.sort_values(["date", "match_id", "innings", "over", "ball"]).reset_index(drop=True)

@@ -14,7 +14,7 @@
   "2020": {
    "n_train": 178958,
    "n_test": 14510,
-   "fit_seconds": 53.2,
+   "fit_seconds": 53.1,
    "smoothed_prior_balls": 250,
    "train_dates": [
     "2008-04-18",
@@ -37,6 +37,14 @@
      "s_bowl": {
       "min_ess": 124.758158456148,
       "max_split_rhat": 1.0038228034973145
+     },
+     "z_bat": {
+      "p5_ess": 884.3628259855323,
+      "p99_split_rhat": 1.0036364793777466
+     },
+     "z_bowl": {
+      "p5_ess": 880.047392029234,
+      "p99_split_rhat": 1.0036442279815674
      }
     },
     "n_balls": 178958,
@@ -1826,7 +1834,7 @@
   "2021": {
    "n_train": 193468,
    "n_test": 14413,
-   "fit_seconds": 57.7,
+   "fit_seconds": 57.6,
    "smoothed_prior_balls": 250,
    "train_dates": [
     "2008-04-18",
@@ -1849,6 +1857,14 @@
      "s_bowl": {
       "min_ess": 93.25445388270226,
       "max_split_rhat": 1.013783574104309
+     },
+     "z_bat": {
+      "p5_ess": 649.0071710488526,
+      "p99_split_rhat": 1.006108283996582
+     },
+     "z_bowl": {
+      "p5_ess": 685.2413458634121,
+      "p99_split_rhat": 1.0048868656158447
      }
     },
     "n_balls": 193468,
@@ -3638,7 +3654,7 @@
   "2022": {
    "n_train": 207881,
    "n_test": 17912,
-   "fit_seconds": 62.8,
+   "fit_seconds": 62.5,
    "smoothed_prior_balls": 500,
    "train_dates": [
     "2008-04-18",
@@ -3661,6 +3677,14 @@
      "s_bowl": {
       "min_ess": 127.37050942086111,
       "max_split_rhat": 1.009722113609314
+     },
+     "z_bat": {
+      "p5_ess": 777.279643876109,
+      "p99_split_rhat": 1.0042102336883545
+     },
+     "z_bowl": {
+      "p5_ess": 755.4062560378542,
+      "p99_split_rhat": 1.0048810243606567
      }
     },
     "n_balls": 207881,

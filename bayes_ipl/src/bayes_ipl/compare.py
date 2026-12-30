@@ -16,6 +16,8 @@ def tune_prior_balls(train, test_year, grid=(5, 15, 30, 60, 120, 250, 500, 1000)
     training year, score on the last training year."""
     last = train["year"].max()
     fit_df, val = train[train["year"] < last], train[train["year"] == last]
+    if fit_df.empty:
+        raise ValueError("tuning needs at least two training years; use --train-years 2 or more")
     losses = [evaluate.log_loss(baseline.SmoothedAverage(k).fit(fit_df).predict(val),
                                 val["y"].to_numpy()) for k in grid]
     return grid[int(np.argmin(losses))]
@@ -78,7 +80,7 @@ def run(test_years, train_years=None, warmup=300, draws=200, out: Path | None = 
         results["pooled"][f"bayes_minus_{ref}_logloss"] = {"diff": d, "ci95": [lo, hi]}
     d, lo, hi = evaluate.bootstrap_diff(P["bayes"], P["hist"], P["y"])
     results["pooled"]["bayes_minus_historical_logloss"] = {"diff": d, "ci95": [lo, hi]}
-    results["pooled"]["bayes_beats_historical_logloss"] = bool(d < 0)
+    results["pooled"]["bayes_beats_historical_logloss"] = bool(hi < 0)  # whole interval below zero
     if out:
         Path(out).parent.mkdir(parents=True, exist_ok=True)
         Path(out).write_text(json.dumps(results, indent=1))
