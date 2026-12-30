@@ -65,7 +65,15 @@ def split_by_date(df: pd.DataFrame, test_year: int, train_years: int | None):
     `train_years` years); test = deliveries in test_year. Splits are by date, never random."""
     cut = pd.Timestamp(year=test_year, month=1, day=1)
     train = df[df["date"] < cut]
-    if train_years:
+    if train_years and train_years > 0:  # 0/None = all earlier history
         train = train[train["year"] >= test_year - train_years]
     test = df[df["year"] == test_year]
     return train, test
+
+
+def train_before(df: pd.DataFrame, cutoff: pd.Timestamp, train_years: int | None = None):
+    """All deliveries strictly before `cutoff` (optionally only the last `train_years` years)."""
+    train = df[df["date"] < cutoff]
+    if train_years:
+        train = train[train["date"] >= cutoff - pd.DateOffset(years=train_years)]
+    return train

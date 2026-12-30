@@ -88,3 +88,19 @@ def test_simulate_innings_is_consistent_and_deterministic():
     assert inn.runs == sum(s["runs"] for s in inn.bat.values()) + inn.extras
     assert all(b["balls"] <= 24 for b in inn.bowl.values())
     assert "Batter" in simulate.format_innings(inn)
+
+
+def test_train_before_excludes_match_date_and_later():
+    from bayes_ipl.data import train_before
+    df = _balls()
+    cut = pd.Timestamp("2020-06-01")
+    tr = train_before(df, cut)
+    assert tr["date"].max() < cut
+    assert train_before(df, cut, 1)["date"].min() >= cut - pd.DateOffset(years=1)
+
+
+def test_smoothed_average_between_raw_and_league():
+    df = _balls()
+    sm = baseline.SmoothedAverage(30).fit(df)
+    p = sm.predict(pd.DataFrame({"batter": ["RARE"], "bowler": ["X"]}))
+    assert np.allclose(p.sum(), 1) and (p > 0).all()

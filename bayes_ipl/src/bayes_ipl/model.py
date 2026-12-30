@@ -17,6 +17,7 @@ import numpy as np
 import numpyro
 import numpyro.distributions as dist
 import pandas as pd
+from numpyro.diagnostics import effective_sample_size, split_gelman_rubin
 from numpyro.infer import MCMC, NUTS
 
 from .data import K
@@ -103,7 +104,12 @@ def fit(train: pd.DataFrame, warmup: int = 300, draws: int = 200, seed: int = 0,
              jnp.asarray(counts), len(batters), len(bowlers))
     s = {k: np.asarray(v) for k, v in mcmc.get_samples().items()}
     extra = mcmc.get_extra_fields()
-    diag = {
+    conv = {}
+    for name in ("alpha", "s_bat", "s_bowl"):
+        chain = s[name][None]  # (1 chain, draws, K-1); R-hat is the split-chain version
+        conv[name] = {"min_ess": float(np.min(effective_sample_size(chain))),
+                      "max_split_rhat": float(np.max(split_gelman_rubin(chain)))}
+    diag = {"convergence": conv,
         "n_balls": len(train), "n_pairs": len(agg), "n_batters": len(batters),
         "n_bowlers": len(bowlers), "divergences": int(np.sum(extra["diverging"])),
         "mean_s_bat": s["s_bat"].mean(0).round(3).tolist(),

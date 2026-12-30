@@ -52,3 +52,18 @@ class LeagueAverage:
 
     def predict(self, df: pd.DataFrame) -> np.ndarray:
         return np.tile(self.league, (len(df), 1))
+
+
+class SmoothedAverage(HistoricalAverage):
+    """Stronger non-Bayesian baseline: each player's rates are shrunk toward the league rate with
+    `prior_balls` pseudo-observations (add-k smoothing, k tuned on the training years only)."""
+
+    def __init__(self, prior_balls: float = 30.0):
+        self.prior_balls = prior_balls
+        self.floor = 0.0
+
+    def _p(self, table, name):
+        c = table.get(name)
+        if c is None:
+            return self.league
+        return (c + self.prior_balls * self.league) / (c.sum() + self.prior_balls)

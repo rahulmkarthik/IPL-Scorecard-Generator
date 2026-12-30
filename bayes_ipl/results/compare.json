@@ -6,15 +6,16 @@
    2022
   ],
   "train_years": 0,
-  "warmup": 500,
-  "draws": 300,
+  "warmup": 1000,
+  "draws": 800,
   "classes": 8
  },
  "folds": {
   "2020": {
    "n_train": 178958,
    "n_test": 14510,
-   "fit_seconds": 40.6,
+   "fit_seconds": 53.2,
+   "smoothed_prior_balls": 250,
    "train_dates": [
     "2008-04-18",
     "2019-05-12"
@@ -24,459 +25,473 @@
     "2020-11-10"
    ],
    "model_diagnostics": {
+    "convergence": {
+     "alpha": {
+      "min_ess": 133.1576198452677,
+      "max_split_rhat": 1.0150660276412964
+     },
+     "s_bat": {
+      "min_ess": 188.25246535507637,
+      "max_split_rhat": 1.002777099609375
+     },
+     "s_bowl": {
+      "min_ess": 124.758158456148,
+      "max_split_rhat": 1.0038228034973145
+     }
+    },
     "n_balls": 178958,
     "n_pairs": 19769,
     "n_batters": 514,
     "n_bowlers": 403,
     "divergences": 0,
     "mean_s_bat": [
-     0.2199999988079071,
-     0.3019999861717224,
-     0.4000000059604645,
-     0.22499999403953552,
-     0.5270000100135803,
-     0.34299999475479126,
-     0.20399999618530273
+     0.21799999475479126,
+     0.3009999990463257,
+     0.4020000100135803,
+     0.22699999809265137,
+     0.5320000052452087,
+     0.3440000116825104,
+     0.2029999941587448
     ],
     "mean_s_bowl": [
      0.2630000114440918,
-     0.19699999690055847,
-     0.20100000500679016,
-     0.2290000021457672,
-     0.29600000381469727,
-     0.11999999731779099,
-     0.34200000762939453
+     0.1979999989271164,
+     0.1979999989271164,
+     0.23199999332427979,
+     0.29499998688697815,
+     0.11699999868869781,
+     0.3400000035762787
     ]
    },
    "share_test_balls_unseen_batter": 0.07532736044107513,
    "methods": {
     "bayes": {
-     "log_loss": 1.594672956432346,
-     "ece": 0.011964388896060413,
+     "log_loss": 1.5946769612783567,
+     "ece": 0.011973723021587652,
      "ece_by_class": {
-      "dot": 0.008938719122844772,
-      "1": 0.019039881549036155,
-      "2": 0.008044322542509062,
-      "3": 0.0009707005447172815,
-      "4": 0.006500635849916982,
-      "6": 0.005269663763749541,
-      "wicket": 0.007354063678822959,
-      "extra": 0.003910350226514071
+      "dot": 0.008921032047187766,
+      "1": 0.01949461476323227,
+      "2": 0.006953223712082429,
+      "3": 0.0005796807968385274,
+      "4": 0.005737941552836985,
+      "6": 0.004581970989265091,
+      "wicket": 0.006879412000879998,
+      "extra": 0.0050711646656145925
      },
      "calibration": {
       "dot": [
        {
-        "mean_pred": 0.24307,
-        "observed": 0.2419,
+        "mean_pred": 0.243,
+        "observed": 0.24604,
         "n": 1451
        },
        {
         "mean_pred": 0.2628,
-        "observed": 0.24673,
+        "observed": 0.23915,
         "n": 1451
        },
        {
-        "mean_pred": 0.27483,
-        "observed": 0.26189,
+        "mean_pred": 0.27486,
+        "observed": 0.26602,
         "n": 1451
        },
        {
-        "mean_pred": 0.28406,
-        "observed": 0.27567,
+        "mean_pred": 0.28425,
+        "observed": 0.27223,
         "n": 1451
        },
        {
-        "mean_pred": 0.2916,
-        "observed": 0.30737,
+        "mean_pred": 0.29149,
+        "observed": 0.30393,
         "n": 1451
        },
        {
-        "mean_pred": 0.29866,
-        "observed": 0.28187,
+        "mean_pred": 0.29861,
+        "observed": 0.2929,
         "n": 1451
        },
        {
         "mean_pred": 0.3065,
-        "observed": 0.30186,
+        "observed": 0.2991,
         "n": 1451
        },
        {
-        "mean_pred": 0.31581,
-        "observed": 0.31496,
+        "mean_pred": 0.31589,
+        "observed": 0.31151,
         "n": 1451
        },
        {
-        "mean_pred": 0.32927,
-        "observed": 0.32116,
+        "mean_pred": 0.32933,
+        "observed": 0.32805,
         "n": 1451
        },
        {
-        "mean_pred": 0.3582,
-        "observed": 0.35355,
+        "mean_pred": 0.35847,
+        "observed": 0.34804,
         "n": 1451
        }
       ],
       "1": [
        {
-        "mean_pred": 0.26549,
-        "observed": 0.32116,
+        "mean_pred": 0.26511,
+        "observed": 0.32185,
         "n": 1451
        },
        {
-        "mean_pred": 0.30774,
-        "observed": 0.306,
+        "mean_pred": 0.30766,
+        "observed": 0.31358,
         "n": 1451
        },
        {
-        "mean_pred": 0.33007,
-        "observed": 0.35493,
+        "mean_pred": 0.32986,
+        "observed": 0.34735,
         "n": 1451
        },
        {
-        "mean_pred": 0.34773,
+        "mean_pred": 0.34735,
         "observed": 0.34597,
         "n": 1451
        },
        {
-        "mean_pred": 0.36383,
-        "observed": 0.35148,
+        "mean_pred": 0.36373,
+        "observed": 0.35355,
         "n": 1451
        },
        {
-        "mean_pred": 0.37922,
-        "observed": 0.36044,
+        "mean_pred": 0.37918,
+        "observed": 0.35355,
         "n": 1451
        },
        {
-        "mean_pred": 0.39647,
-        "observed": 0.39559,
+        "mean_pred": 0.39633,
+        "observed": 0.39904,
         "n": 1451
        },
        {
-        "mean_pred": 0.41461,
-        "observed": 0.41833,
+        "mean_pred": 0.41468,
+        "observed": 0.41764,
         "n": 1451
        },
        {
-        "mean_pred": 0.43815,
-        "observed": 0.47347,
+        "mean_pred": 0.43822,
+        "observed": 0.47691,
         "n": 1451
        },
        {
         "mean_pred": 0.47674,
-        "observed": 0.51206,
+        "observed": 0.50999,
         "n": 1451
        }
       ],
       "2": [
        {
-        "mean_pred": 0.04184,
-        "observed": 0.04824,
+        "mean_pred": 0.04199,
+        "observed": 0.051,
         "n": 1451
        },
        {
-        "mean_pred": 0.05017,
-        "observed": 0.06134,
+        "mean_pred": 0.05028,
+        "observed": 0.05996,
         "n": 1451
        },
        {
-        "mean_pred": 0.05397,
+        "mean_pred": 0.0541,
         "observed": 0.0634,
         "n": 1451
        },
        {
-        "mean_pred": 0.05727,
-        "observed": 0.05238,
+        "mean_pred": 0.05735,
+        "observed": 0.05582,
         "n": 1451
        },
        {
-        "mean_pred": 0.06035,
-        "observed": 0.0703,
+        "mean_pred": 0.06058,
+        "observed": 0.06892,
         "n": 1451
        },
        {
-        "mean_pred": 0.06353,
-        "observed": 0.07926,
+        "mean_pred": 0.06381,
+        "observed": 0.07857,
         "n": 1451
        },
        {
-        "mean_pred": 0.06684,
-        "observed": 0.07099,
+        "mean_pred": 0.06706,
+        "observed": 0.06961,
         "n": 1451
        },
        {
-        "mean_pred": 0.07113,
-        "observed": 0.07788,
+        "mean_pred": 0.0712,
+        "observed": 0.07857,
         "n": 1451
        },
        {
-        "mean_pred": 0.0767,
-        "observed": 0.08408,
+        "mean_pred": 0.07669,
+        "observed": 0.08063,
         "n": 1451
        },
        {
-        "mean_pred": 0.0866,
-        "observed": 0.08201,
+        "mean_pred": 0.08644,
+        "observed": 0.08339,
         "n": 1451
        }
       ],
       "3": [
        {
-        "mean_pred": 0.00216,
-        "observed": 0.00345,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.00262,
-        "observed": 0.00276,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.00284,
-        "observed": 0.00345,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.00301,
-        "observed": 0.00069,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.00317,
-        "observed": 0.00345,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.00335,
+        "mean_pred": 0.00213,
         "observed": 0.00207,
         "n": 1451
        },
        {
-        "mean_pred": 0.00354,
-        "observed": 0.0062,
+        "mean_pred": 0.00263,
+        "observed": 0.00482,
         "n": 1451
        },
        {
-        "mean_pred": 0.00376,
+        "mean_pred": 0.00285,
         "observed": 0.00276,
         "n": 1451
        },
        {
-        "mean_pred": 0.00415,
+        "mean_pred": 0.00302,
+        "observed": 0.00138,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00318,
+        "observed": 0.00345,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00334,
+        "observed": 0.00276,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00351,
+        "observed": 0.00345,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00375,
+        "observed": 0.00345,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00412,
         "observed": 0.00414,
         "n": 1451
        },
        {
-        "mean_pred": 0.00494,
-        "observed": 0.00482,
+        "mean_pred": 0.00495,
+        "observed": 0.00551,
         "n": 1451
        }
       ],
       "4": [
        {
-        "mean_pred": 0.06753,
+        "mean_pred": 0.06757,
         "observed": 0.0634,
         "n": 1451
        },
        {
-        "mean_pred": 0.08036,
-        "observed": 0.07167,
+        "mean_pred": 0.08021,
+        "observed": 0.07374,
         "n": 1451
        },
        {
-        "mean_pred": 0.09001,
-        "observed": 0.09097,
+        "mean_pred": 0.08991,
+        "observed": 0.08684,
         "n": 1451
        },
        {
         "mean_pred": 0.09889,
-        "observed": 0.09511,
+        "observed": 0.09855,
         "n": 1451
        },
        {
-        "mean_pred": 0.10636,
-        "observed": 0.11923,
+        "mean_pred": 0.10643,
+        "observed": 0.11509,
         "n": 1451
        },
        {
-        "mean_pred": 0.1133,
-        "observed": 0.10131,
+        "mean_pred": 0.11338,
+        "observed": 0.10269,
         "n": 1451
        },
        {
-        "mean_pred": 0.12121,
+        "mean_pred": 0.12124,
+        "observed": 0.12888,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.12998,
         "observed": 0.1275,
         "n": 1451
        },
        {
-        "mean_pred": 0.13001,
-        "observed": 0.12957,
+        "mean_pred": 0.14048,
+        "observed": 0.13853,
         "n": 1451
        },
        {
-        "mean_pred": 0.14044,
-        "observed": 0.13715,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.16212,
-        "observed": 0.14955,
+        "mean_pred": 0.16216,
+        "observed": 0.15024,
         "n": 1451
        }
       ],
       "6": [
        {
-        "mean_pred": 0.02716,
+        "mean_pred": 0.02722,
         "observed": 0.02688,
         "n": 1451
        },
        {
-        "mean_pred": 0.03439,
-        "observed": 0.04342,
+        "mean_pred": 0.03435,
+        "observed": 0.04411,
         "n": 1451
        },
        {
-        "mean_pred": 0.03887,
-        "observed": 0.03928,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.04239,
+        "mean_pred": 0.03879,
         "observed": 0.03584,
         "n": 1451
        },
        {
-        "mean_pred": 0.04618,
-        "observed": 0.04755,
+        "mean_pred": 0.04229,
+        "observed": 0.03928,
         "n": 1451
        },
        {
-        "mean_pred": 0.04992,
-        "observed": 0.05031,
+        "mean_pred": 0.0461,
+        "observed": 0.04549,
         "n": 1451
        },
        {
-        "mean_pred": 0.05403,
-        "observed": 0.06065,
+        "mean_pred": 0.04981,
+        "observed": 0.051,
         "n": 1451
        },
        {
-        "mean_pred": 0.05998,
-        "observed": 0.05307,
+        "mean_pred": 0.05387,
+        "observed": 0.05582,
         "n": 1451
        },
        {
-        "mean_pred": 0.07073,
-        "observed": 0.05513,
+        "mean_pred": 0.06002,
+        "observed": 0.06203,
         "n": 1451
        },
        {
-        "mean_pred": 0.0972,
+        "mean_pred": 0.07072,
+        "observed": 0.05169,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.09663,
         "observed": 0.09166,
         "n": 1451
        }
       ],
       "wicket": [
        {
-        "mean_pred": 0.03413,
+        "mean_pred": 0.0343,
         "observed": 0.03032,
         "n": 1451
        },
        {
-        "mean_pred": 0.03756,
-        "observed": 0.03722,
+        "mean_pred": 0.03776,
+        "observed": 0.03653,
         "n": 1451
        },
        {
-        "mean_pred": 0.04029,
-        "observed": 0.02688,
+        "mean_pred": 0.04042,
+        "observed": 0.03032,
         "n": 1451
        },
        {
-        "mean_pred": 0.04253,
-        "observed": 0.04686,
+        "mean_pred": 0.0427,
+        "observed": 0.04618,
         "n": 1451
        },
        {
-        "mean_pred": 0.04546,
-        "observed": 0.05169,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.04931,
-        "observed": 0.051,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.05466,
-        "observed": 0.0448,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.06023,
+        "mean_pred": 0.04553,
         "observed": 0.04962,
         "n": 1451
        },
        {
-        "mean_pred": 0.06636,
+        "mean_pred": 0.0493,
         "observed": 0.05169,
         "n": 1451
        },
        {
-        "mean_pred": 0.07886,
+        "mean_pred": 0.05443,
+        "observed": 0.04204,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.06006,
+        "observed": 0.05376,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.06617,
+        "observed": 0.04962,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.07858,
         "observed": 0.0703,
         "n": 1451
        }
       ],
       "extra": [
        {
-        "mean_pred": 0.027,
-        "observed": 0.02481,
+        "mean_pred": 0.02707,
+        "observed": 0.02757,
         "n": 1451
        },
        {
-        "mean_pred": 0.03417,
-        "observed": 0.03308,
+        "mean_pred": 0.03425,
+        "observed": 0.03101,
         "n": 1451
        },
        {
-        "mean_pred": 0.03935,
-        "observed": 0.0379,
+        "mean_pred": 0.03937,
+        "observed": 0.03584,
         "n": 1451
        },
        {
-        "mean_pred": 0.04412,
-        "observed": 0.04549,
+        "mean_pred": 0.04415,
+        "observed": 0.04618,
         "n": 1451
        },
        {
-        "mean_pred": 0.04832,
-        "observed": 0.05031,
+        "mean_pred": 0.04833,
+        "observed": 0.051,
         "n": 1451
        },
        {
-        "mean_pred": 0.05231,
-        "observed": 0.04066,
+        "mean_pred": 0.05242,
+        "observed": 0.03928,
         "n": 1451
        },
        {
-        "mean_pred": 0.05635,
-        "observed": 0.05445,
-        "n": 1451
-       },
-       {
-        "mean_pred": 0.06148,
+        "mean_pred": 0.05645,
         "observed": 0.05996,
         "n": 1451
        },
        {
-        "mean_pred": 0.06749,
-        "observed": 0.05376,
+        "mean_pred": 0.06145,
+        "observed": 0.05513,
         "n": 1451
        },
        {
-        "mean_pred": 0.08216,
-        "observed": 0.07994,
+        "mean_pred": 0.06777,
+        "observed": 0.05789,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.08239,
+        "observed": 0.0765,
         "n": 1451
        }
       ]
@@ -909,6 +924,438 @@
        {
         "mean_pred": 0.12014,
         "observed": 0.07374,
+        "n": 1451
+       }
+      ]
+     }
+    },
+    "smoothed_average": {
+     "log_loss": 1.595332821646757,
+     "ece": 0.011528775717994318,
+     "ece_by_class": {
+      "dot": 0.01033753510722064,
+      "1": 0.017221689236698805,
+      "2": 0.007632127722630224,
+      "3": 0.0014894712172232906,
+      "4": 0.007254461586373819,
+      "6": 0.005604038878561088,
+      "wicket": 0.004194065233568051,
+      "extra": 0.0024391290005806123
+     },
+     "calibration": {
+      "dot": [
+       {
+        "mean_pred": 0.23512,
+        "observed": 0.22881,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.25754,
+        "observed": 0.25775,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.26874,
+        "observed": 0.28463,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.28,
+        "observed": 0.27292,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.2887,
+        "observed": 0.29979,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.29591,
+        "observed": 0.29841,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.30457,
+        "observed": 0.28119,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.3143,
+        "observed": 0.32047,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.33109,
+        "observed": 0.32874,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.36261,
+        "observed": 0.33425,
+        "n": 1451
+       }
+      ],
+      "1": [
+       {
+        "mean_pred": 0.28975,
+        "observed": 0.306,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.32509,
+        "observed": 0.31978,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.34271,
+        "observed": 0.34252,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.35686,
+        "observed": 0.34114,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.37069,
+        "observed": 0.37905,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.38398,
+        "observed": 0.36044,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.39731,
+        "observed": 0.38939,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.41083,
+        "observed": 0.42798,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.42953,
+        "observed": 0.4583,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.4658,
+        "observed": 0.51482,
+        "n": 1451
+       }
+      ],
+      "2": [
+       {
+        "mean_pred": 0.03973,
+        "observed": 0.05513,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.04906,
+        "observed": 0.05858,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05307,
+        "observed": 0.05858,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05674,
+        "observed": 0.06547,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.06043,
+        "observed": 0.06203,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.06375,
+        "observed": 0.06685,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.06737,
+        "observed": 0.07581,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.07123,
+        "observed": 0.0765,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.07676,
+        "observed": 0.08959,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.08724,
+        "observed": 0.08132,
+        "n": 1451
+       }
+      ],
+      "3": [
+       {
+        "mean_pred": 0.0007,
+        "observed": 0.00207,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00129,
+        "observed": 0.00276,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00173,
+        "observed": 0.00345,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00212,
+        "observed": 0.00345,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00251,
+        "observed": 0.00345,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00289,
+        "observed": 0.00069,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00335,
+        "observed": 0.00276,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00397,
+        "observed": 0.0062,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00487,
+        "observed": 0.00276,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.00715,
+        "observed": 0.0062,
+        "n": 1451
+       }
+      ],
+      "4": [
+       {
+        "mean_pred": 0.07223,
+        "observed": 0.06892,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.08413,
+        "observed": 0.06685,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.09407,
+        "observed": 0.08615,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.10271,
+        "observed": 0.10544,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.11014,
+        "observed": 0.11647,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.11608,
+        "observed": 0.10544,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.12316,
+        "observed": 0.11578,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.13051,
+        "observed": 0.12957,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.13971,
+        "observed": 0.14404,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.15848,
+        "observed": 0.1468,
+        "n": 1451
+       }
+      ],
+      "6": [
+       {
+        "mean_pred": 0.0301,
+        "observed": 0.03377,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.03843,
+        "observed": 0.03859,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.04259,
+        "observed": 0.03584,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.04572,
+        "observed": 0.04204,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.04896,
+        "observed": 0.04273,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05195,
+        "observed": 0.05238,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05578,
+        "observed": 0.06409,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.06095,
+        "observed": 0.04204,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.06922,
+        "observed": 0.06616,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.09098,
+        "observed": 0.08615,
+        "n": 1451
+       }
+      ],
+      "wicket": [
+       {
+        "mean_pred": 0.03326,
+        "observed": 0.02963,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.0371,
+        "observed": 0.03722,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.03955,
+        "observed": 0.03584,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.04221,
+        "observed": 0.04549,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.04473,
+        "observed": 0.051,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.04757,
+        "observed": 0.04686,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05047,
+        "observed": 0.04755,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.0537,
+        "observed": 0.05651,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05828,
+        "observed": 0.04686,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.0705,
+        "observed": 0.0634,
+        "n": 1451
+       }
+      ],
+      "extra": [
+       {
+        "mean_pred": 0.02594,
+        "observed": 0.02343,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.03307,
+        "observed": 0.02963,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.03829,
+        "observed": 0.04342,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.0425,
+        "observed": 0.04204,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.04634,
+        "observed": 0.04686,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05021,
+        "observed": 0.04618,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05367,
+        "observed": 0.05031,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.05782,
+        "observed": 0.05789,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.06368,
+        "observed": 0.06065,
+        "n": 1451
+       },
+       {
+        "mean_pred": 0.07811,
+        "observed": 0.07994,
         "n": 1451
        }
       ]
@@ -1348,30 +1795,39 @@
     }
    },
    "bayes_minus_historical_average_logloss": {
-    "diff": -0.04614472801983198,
+    "diff": -0.04614072317382128,
     "ci95": [
-     -0.060005276400147245,
-     -0.035210669161227795
+     -0.06005863775883937,
+     -0.035155613379571835
+    ]
+   },
+   "bayes_minus_smoothed_average_logloss": {
+    "diff": -0.0006558603684003496,
+    "ci95": [
+     -0.001897344414201852,
+     0.0004426922802247553
     ]
    },
    "bayes_minus_league_average_logloss": {
-    "diff": -0.016422487762716185,
+    "diff": -0.016418482916705484,
     "ci95": [
-     -0.019983003360984783,
-     -0.013036558516499817
+     -0.01994151806042143,
+     -0.013051787980795041
     ]
    },
    "sparse_batter_slice": {
     "n": 3013,
-    "bayes": 1.6161827019832993,
+    "bayes": 1.6161843781762637,
     "historical_average": 1.7608483208356038,
+    "smoothed_average": 1.6157315499422142,
     "league_average": 1.6236793988032674
    }
   },
   "2021": {
    "n_train": 193468,
    "n_test": 14413,
-   "fit_seconds": 43.7,
+   "fit_seconds": 57.7,
+   "smoothed_prior_balls": 250,
    "train_dates": [
     "2008-04-18",
     "2020-11-10"
@@ -1381,231 +1837,245 @@
     "2021-10-15"
    ],
    "model_diagnostics": {
+    "convergence": {
+     "alpha": {
+      "min_ess": 84.01295201939175,
+      "max_split_rhat": 1.0189393758773804
+     },
+     "s_bat": {
+      "min_ess": 106.05721762067502,
+      "max_split_rhat": 1.0117465257644653
+     },
+     "s_bowl": {
+      "min_ess": 93.25445388270226,
+      "max_split_rhat": 1.013783574104309
+     }
+    },
     "n_balls": 193468,
     "n_pairs": 21011,
     "n_batters": 537,
     "n_bowlers": 419,
     "divergences": 0,
     "mean_s_bat": [
-     0.21199999749660492,
-     0.28999999165534973,
-     0.41200000047683716,
-     0.22100000083446503,
-     0.5339999794960022,
-     0.3370000123977661,
-     0.20399999618530273
+     0.20900000631809235,
+     0.29100000858306885,
+     0.4020000100135803,
+     0.22200000286102295,
+     0.5350000262260437,
+     0.34200000762939453,
+     0.2029999941587448
     ],
     "mean_s_bowl": [
      0.2680000066757202,
-     0.1979999989271164,
-     0.19499999284744263,
-     0.23399999737739563,
-     0.2939999997615814,
-     0.125,
+     0.19599999487400055,
+     0.2029999941587448,
+     0.2370000034570694,
+     0.2919999957084656,
+     0.11999999731779099,
      0.34200000762939453
     ]
    },
    "share_test_balls_unseen_batter": 0.07840144314160824,
    "methods": {
     "bayes": {
-     "log_loss": 1.5874872083762797,
-     "ece": 0.01197464866082611,
+     "log_loss": 1.587416465164202,
+     "ece": 0.012533262381976669,
      "ece_by_class": {
-      "dot": 0.009387195683826975,
-      "1": 0.018744334276035564,
-      "2": 0.005503615951629457,
-      "3": 0.0012461511541226073,
-      "4": 0.0072664196842010635,
-      "6": 0.01071515745734531,
-      "wicket": 0.003727228192765136,
-      "extra": 0.0037691131515105226
+      "dot": 0.011378217658072363,
+      "1": 0.01832894980564795,
+      "2": 0.006244251756344405,
+      "3": 0.0009805090942333237,
+      "4": 0.00733465520161401,
+      "6": 0.00996492179027602,
+      "wicket": 0.004408583239256169,
+      "extra": 0.00514477657297002
      },
      "calibration": {
       "dot": [
        {
-        "mean_pred": 0.24179,
-        "observed": 0.27601,
+        "mean_pred": 0.24213,
+        "observed": 0.28017,
         "n": 1442
        },
        {
-        "mean_pred": 0.26246,
-        "observed": 0.26214,
+        "mean_pred": 0.26284,
+        "observed": 0.26144,
         "n": 1442
        },
        {
-        "mean_pred": 0.27361,
-        "observed": 0.27323,
+        "mean_pred": 0.27393,
+        "observed": 0.27878,
         "n": 1442
        },
        {
-        "mean_pred": 0.28179,
-        "observed": 0.29355,
+        "mean_pred": 0.28205,
+        "observed": 0.28452,
         "n": 1441
        },
        {
-        "mean_pred": 0.28897,
+        "mean_pred": 0.28923,
+        "observed": 0.3102,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.29659,
+        "observed": 0.28799,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.30454,
         "observed": 0.30049,
         "n": 1441
        },
        {
-        "mean_pred": 0.29628,
-        "observed": 0.29493,
+        "mean_pred": 0.31326,
+        "observed": 0.32963,
         "n": 1441
        },
        {
-        "mean_pred": 0.30431,
-        "observed": 0.30049,
+        "mean_pred": 0.32527,
+        "observed": 0.3109,
         "n": 1441
        },
        {
-        "mean_pred": 0.31334,
-        "observed": 0.32616,
-        "n": 1441
-       },
-       {
-        "mean_pred": 0.32521,
-        "observed": 0.31367,
-        "n": 1441
-       },
-       {
-        "mean_pred": 0.34987,
-        "observed": 0.356,
+        "mean_pred": 0.34989,
+        "observed": 0.35253,
         "n": 1441
        }
       ],
       "1": [
        {
-        "mean_pred": 0.27607,
-        "observed": 0.31415,
+        "mean_pred": 0.276,
+        "observed": 0.319,
         "n": 1442
        },
        {
-        "mean_pred": 0.31068,
-        "observed": 0.32455,
+        "mean_pred": 0.31057,
+        "observed": 0.31623,
         "n": 1442
        },
        {
-        "mean_pred": 0.33088,
-        "observed": 0.33634,
+        "mean_pred": 0.33053,
+        "observed": 0.34189,
         "n": 1442
        },
        {
-        "mean_pred": 0.34773,
-        "observed": 0.3338,
+        "mean_pred": 0.34757,
+        "observed": 0.3331,
         "n": 1441
        },
        {
-        "mean_pred": 0.3629,
-        "observed": 0.37058,
-        "n": 1441
-       },
-       {
-        "mean_pred": 0.3796,
+        "mean_pred": 0.36297,
         "observed": 0.36919,
         "n": 1441
        },
        {
-        "mean_pred": 0.39837,
-        "observed": 0.38446,
+        "mean_pred": 0.37953,
+        "observed": 0.37058,
         "n": 1441
        },
        {
-        "mean_pred": 0.41898,
-        "observed": 0.45385,
+        "mean_pred": 0.3985,
+        "observed": 0.38307,
         "n": 1441
        },
        {
-        "mean_pred": 0.44171,
-        "observed": 0.47259,
+        "mean_pred": 0.41913,
+        "observed": 0.44969,
         "n": 1441
        },
        {
-        "mean_pred": 0.48123,
-        "observed": 0.46287,
+        "mean_pred": 0.44189,
+        "observed": 0.47398,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.48121,
+        "observed": 0.46565,
         "n": 1441
        }
       ],
       "2": [
        {
-        "mean_pred": 0.04331,
-        "observed": 0.04438,
+        "mean_pred": 0.04365,
+        "observed": 0.04508,
         "n": 1442
        },
        {
-        "mean_pred": 0.05212,
-        "observed": 0.05409,
+        "mean_pred": 0.05229,
+        "observed": 0.05756,
         "n": 1442
        },
        {
-        "mean_pred": 0.05624,
-        "observed": 0.0527,
+        "mean_pred": 0.05641,
+        "observed": 0.04716,
         "n": 1442
        },
        {
-        "mean_pred": 0.05957,
-        "observed": 0.06176,
+        "mean_pred": 0.05961,
+        "observed": 0.06107,
         "n": 1441
        },
        {
-        "mean_pred": 0.06276,
-        "observed": 0.04927,
+        "mean_pred": 0.06286,
+        "observed": 0.04858,
         "n": 1441
        },
        {
-        "mean_pred": 0.06563,
-        "observed": 0.06384,
+        "mean_pred": 0.06556,
+        "observed": 0.06593,
         "n": 1441
        },
        {
-        "mean_pred": 0.06878,
-        "observed": 0.06731,
+        "mean_pred": 0.06864,
+        "observed": 0.06593,
         "n": 1441
        },
        {
-        "mean_pred": 0.07229,
-        "observed": 0.06246,
+        "mean_pred": 0.07232,
+        "observed": 0.06315,
         "n": 1441
        },
        {
-        "mean_pred": 0.07719,
-        "observed": 0.07287,
+        "mean_pred": 0.07722,
+        "observed": 0.07425,
         "n": 1441
        },
        {
-        "mean_pred": 0.08756,
+        "mean_pred": 0.08771,
         "observed": 0.07217,
         "n": 1441
        }
       ],
       "3": [
        {
-        "mean_pred": 0.00208,
+        "mean_pred": 0.00212,
         "observed": 0.00208,
         "n": 1442
        },
        {
-        "mean_pred": 0.00253,
+        "mean_pred": 0.00256,
         "observed": 0.0,
         "n": 1442
        },
        {
-        "mean_pred": 0.00276,
+        "mean_pred": 0.00279,
         "observed": 0.00208,
         "n": 1442
        },
        {
-        "mean_pred": 0.00295,
+        "mean_pred": 0.00296,
         "observed": 0.00208,
         "n": 1441
        },
        {
-        "mean_pred": 0.00314,
-        "observed": 0.00069,
+        "mean_pred": 0.00315,
+        "observed": 0.00208,
         "n": 1441
        },
        {
-        "mean_pred": 0.00331,
-        "observed": 0.00486,
+        "mean_pred": 0.00332,
+        "observed": 0.00347,
         "n": 1441
        },
        {
@@ -1614,226 +2084,226 @@
         "n": 1441
        },
        {
-        "mean_pred": 0.00385,
+        "mean_pred": 0.00384,
         "observed": 0.00347,
         "n": 1441
        },
        {
-        "mean_pred": 0.00428,
+        "mean_pred": 0.00427,
         "observed": 0.00278,
         "n": 1441
        },
        {
-        "mean_pred": 0.00521,
+        "mean_pred": 0.00524,
         "observed": 0.00347,
         "n": 1441
        }
       ],
       "4": [
        {
-        "mean_pred": 0.06581,
-        "observed": 0.06865,
+        "mean_pred": 0.06565,
+        "observed": 0.07143,
         "n": 1442
        },
        {
-        "mean_pred": 0.07949,
-        "observed": 0.06657,
+        "mean_pred": 0.0793,
+        "observed": 0.06519,
         "n": 1442
        },
        {
-        "mean_pred": 0.08976,
-        "observed": 0.08807,
+        "mean_pred": 0.08946,
+        "observed": 0.08599,
         "n": 1442
        },
        {
-        "mean_pred": 0.09966,
-        "observed": 0.11103,
+        "mean_pred": 0.09943,
+        "observed": 0.11034,
         "n": 1441
        },
        {
-        "mean_pred": 0.10771,
-        "observed": 0.09854,
+        "mean_pred": 0.1075,
+        "observed": 0.10271,
         "n": 1441
        },
        {
-        "mean_pred": 0.11436,
-        "observed": 0.10965,
+        "mean_pred": 0.11413,
+        "observed": 0.10548,
         "n": 1441
        },
        {
-        "mean_pred": 0.12158,
-        "observed": 0.10965,
+        "mean_pred": 0.12136,
+        "observed": 0.1152,
         "n": 1441
        },
        {
-        "mean_pred": 0.1298,
-        "observed": 0.127,
+        "mean_pred": 0.12962,
+        "observed": 0.1263,
         "n": 1441
        },
        {
-        "mean_pred": 0.13981,
-        "observed": 0.14226,
+        "mean_pred": 0.13955,
+        "observed": 0.14087,
         "n": 1441
        },
        {
-        "mean_pred": 0.16059,
-        "observed": 0.14781,
+        "mean_pred": 0.16055,
+        "observed": 0.14573,
         "n": 1441
        }
       ],
       "6": [
        {
-        "mean_pred": 0.02497,
+        "mean_pred": 0.02498,
         "observed": 0.03467,
         "n": 1442
        },
        {
-        "mean_pred": 0.03209,
+        "mean_pred": 0.03194,
         "observed": 0.04161,
         "n": 1442
        },
        {
-        "mean_pred": 0.03662,
+        "mean_pred": 0.03654,
         "observed": 0.0423,
         "n": 1442
        },
        {
-        "mean_pred": 0.04044,
-        "observed": 0.03956,
+        "mean_pred": 0.04033,
+        "observed": 0.04094,
         "n": 1441
        },
        {
-        "mean_pred": 0.04449,
-        "observed": 0.04997,
+        "mean_pred": 0.04445,
+        "observed": 0.0458,
         "n": 1441
        },
        {
-        "mean_pred": 0.04903,
-        "observed": 0.04164,
+        "mean_pred": 0.04908,
+        "observed": 0.04441,
         "n": 1441
        },
        {
-        "mean_pred": 0.05445,
+        "mean_pred": 0.05443,
         "observed": 0.05205,
         "n": 1441
        },
        {
-        "mean_pred": 0.06178,
-        "observed": 0.04927,
+        "mean_pred": 0.06183,
+        "observed": 0.04997,
         "n": 1441
        },
        {
-        "mean_pred": 0.07358,
-        "observed": 0.05344,
+        "mean_pred": 0.07351,
+        "observed": 0.05274,
         "n": 1441
        },
        {
-        "mean_pred": 0.10145,
+        "mean_pred": 0.10088,
         "observed": 0.06801,
         "n": 1441
        }
       ],
       "wicket": [
        {
-        "mean_pred": 0.03326,
-        "observed": 0.02566,
+        "mean_pred": 0.03332,
+        "observed": 0.02497,
         "n": 1442
        },
        {
-        "mean_pred": 0.03729,
-        "observed": 0.04022,
+        "mean_pred": 0.03737,
+        "observed": 0.03745,
         "n": 1442
        },
        {
-        "mean_pred": 0.04015,
-        "observed": 0.04646,
+        "mean_pred": 0.04013,
+        "observed": 0.05132,
         "n": 1442
        },
        {
-        "mean_pred": 0.04285,
-        "observed": 0.04094,
+        "mean_pred": 0.04286,
+        "observed": 0.03956,
         "n": 1441
        },
        {
-        "mean_pred": 0.04612,
-        "observed": 0.04441,
+        "mean_pred": 0.04618,
+        "observed": 0.04372,
         "n": 1441
        },
        {
-        "mean_pred": 0.05015,
+        "mean_pred": 0.05016,
         "observed": 0.04719,
         "n": 1441
        },
        {
-        "mean_pred": 0.05486,
-        "observed": 0.05829,
+        "mean_pred": 0.05496,
+        "observed": 0.05968,
         "n": 1441
        },
        {
-        "mean_pred": 0.0603,
-        "observed": 0.05552,
+        "mean_pred": 0.06033,
+        "observed": 0.05413,
         "n": 1441
        },
        {
-        "mean_pred": 0.0654,
-        "observed": 0.06037,
+        "mean_pred": 0.06546,
+        "observed": 0.06107,
         "n": 1441
        },
        {
-        "mean_pred": 0.07833,
+        "mean_pred": 0.07814,
         "observed": 0.07772,
         "n": 1441
        }
       ],
       "extra": [
        {
-        "mean_pred": 0.02591,
-        "observed": 0.02982,
+        "mean_pred": 0.02594,
+        "observed": 0.03051,
         "n": 1442
        },
        {
-        "mean_pred": 0.03282,
+        "mean_pred": 0.03281,
         "observed": 0.03606,
         "n": 1442
        },
        {
-        "mean_pred": 0.03781,
-        "observed": 0.03814,
+        "mean_pred": 0.03785,
+        "observed": 0.03606,
         "n": 1442
        },
        {
-        "mean_pred": 0.04274,
-        "observed": 0.04927,
+        "mean_pred": 0.04278,
+        "observed": 0.04997,
         "n": 1441
        },
        {
-        "mean_pred": 0.04687,
-        "observed": 0.0569,
+        "mean_pred": 0.04686,
+        "observed": 0.0576,
         "n": 1441
        },
        {
-        "mean_pred": 0.05141,
+        "mean_pred": 0.05138,
+        "observed": 0.05274,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.05556,
         "observed": 0.05135,
         "n": 1441
        },
        {
-        "mean_pred": 0.0555,
-        "observed": 0.05552,
+        "mean_pred": 0.06065,
+        "observed": 0.06315,
         "n": 1441
        },
        {
-        "mean_pred": 0.06063,
-        "observed": 0.06454,
-        "n": 1441
-       },
-       {
-        "mean_pred": 0.06629,
-        "observed": 0.06454,
-        "n": 1441
-       },
-       {
-        "mean_pred": 0.07939,
+        "mean_pred": 0.0662,
         "observed": 0.07148,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.07928,
+        "observed": 0.0687,
         "n": 1441
        }
       ]
@@ -2266,6 +2736,438 @@
        {
         "mean_pred": 0.09715,
         "observed": 0.07703,
+        "n": 1441
+       }
+      ]
+     }
+    },
+    "smoothed_average": {
+     "log_loss": 1.5885587517850785,
+     "ece": 0.011498628184030345,
+     "ece_by_class": {
+      "dot": 0.013715944016737994,
+      "1": 0.013400154290819383,
+      "2": 0.006469380219607753,
+      "3": 0.0015353312250953985,
+      "4": 0.009011954698500914,
+      "6": 0.010535516148553472,
+      "wicket": 0.003466863778442753,
+      "extra": 0.004649480970556966
+     },
+     "calibration": {
+      "dot": [
+       {
+        "mean_pred": 0.23483,
+        "observed": 0.26491,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.2579,
+        "observed": 0.28086,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.26871,
+        "observed": 0.29334,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.27783,
+        "observed": 0.29146,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.28631,
+        "observed": 0.28869,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.29413,
+        "observed": 0.28661,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.30224,
+        "observed": 0.30673,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.3115,
+        "observed": 0.32477,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.32493,
+        "observed": 0.31506,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.35248,
+        "observed": 0.34421,
+        "n": 1441
+       }
+      ],
+      "1": [
+       {
+        "mean_pred": 0.29651,
+        "observed": 0.30513,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.32731,
+        "observed": 0.33634,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.34405,
+        "observed": 0.32663,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.35853,
+        "observed": 0.33588,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.37111,
+        "observed": 0.38515,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.38422,
+        "observed": 0.37335,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.39855,
+        "observed": 0.39625,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.41409,
+        "observed": 0.42193,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.43305,
+        "observed": 0.46426,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.46742,
+        "observed": 0.47745,
+        "n": 1441
+       }
+      ],
+      "2": [
+       {
+        "mean_pred": 0.04198,
+        "observed": 0.043,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.05116,
+        "observed": 0.05062,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.05568,
+        "observed": 0.06311,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.05958,
+        "observed": 0.05274,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.06316,
+        "observed": 0.05205,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.06613,
+        "observed": 0.0576,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.06972,
+        "observed": 0.06037,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.07339,
+        "observed": 0.06801,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.07826,
+        "observed": 0.07842,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.08931,
+        "observed": 0.07495,
+        "n": 1441
+       }
+      ],
+      "3": [
+       {
+        "mean_pred": 0.00059,
+        "observed": 0.00139,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.00115,
+        "observed": 0.00069,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.0016,
+        "observed": 0.00277,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.00196,
+        "observed": 0.00347,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.00235,
+        "observed": 0.00139,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.00277,
+        "observed": 0.00347,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.0033,
+        "observed": 0.00278,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.00409,
+        "observed": 0.00278,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.00522,
+        "observed": 0.00278,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.00825,
+        "observed": 0.00278,
+        "n": 1441
+       }
+      ],
+      "4": [
+       {
+        "mean_pred": 0.07022,
+        "observed": 0.07074,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.08324,
+        "observed": 0.0742,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.09361,
+        "observed": 0.08807,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.10361,
+        "observed": 0.09646,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.11104,
+        "observed": 0.12144,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.11693,
+        "observed": 0.09577,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.12339,
+        "observed": 0.12214,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.12954,
+        "observed": 0.11312,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.13851,
+        "observed": 0.14296,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.15853,
+        "observed": 0.14434,
+        "n": 1441
+       }
+      ],
+      "6": [
+       {
+        "mean_pred": 0.02852,
+        "observed": 0.03329,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.03618,
+        "observed": 0.04646,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.04064,
+        "observed": 0.03814,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.04447,
+        "observed": 0.03747,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.04808,
+        "observed": 0.05482,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.05159,
+        "observed": 0.04997,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.05621,
+        "observed": 0.04997,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.06265,
+        "observed": 0.04858,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.0714,
+        "observed": 0.04719,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.09454,
+        "observed": 0.06662,
+        "n": 1441
+       }
+      ],
+      "wicket": [
+       {
+        "mean_pred": 0.03145,
+        "observed": 0.0319,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.03621,
+        "observed": 0.03121,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.03901,
+        "observed": 0.03953,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.04162,
+        "observed": 0.05344,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.04442,
+        "observed": 0.04441,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.04749,
+        "observed": 0.05344,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.05073,
+        "observed": 0.04927,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.05425,
+        "observed": 0.05482,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.05901,
+        "observed": 0.06315,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.07089,
+        "observed": 0.07564,
+        "n": 1441
+       }
+      ],
+      "extra": [
+       {
+        "mean_pred": 0.02478,
+        "observed": 0.02843,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.03175,
+        "observed": 0.03467,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.03674,
+        "observed": 0.04369,
+        "n": 1442
+       },
+       {
+        "mean_pred": 0.04088,
+        "observed": 0.05413,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.04457,
+        "observed": 0.04719,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.04854,
+        "observed": 0.05066,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.05278,
+        "observed": 0.05066,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.05749,
+        "observed": 0.06523,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.06305,
+        "observed": 0.06731,
+        "n": 1441
+       },
+       {
+        "mean_pred": 0.07649,
+        "observed": 0.07564,
         "n": 1441
        }
       ]
@@ -2705,30 +3607,39 @@
     }
    },
    "bayes_minus_historical_average_logloss": {
-    "diff": -0.04062436392804032,
+    "diff": -0.04069510714011795,
     "ci95": [
-     -0.05256045257691024,
-     -0.030573757703639105
+     -0.052642703750660165,
+     -0.030683842929044886
+    ]
+   },
+   "bayes_minus_smoothed_average_logloss": {
+    "diff": -0.0011422866208763238,
+    "ci95": [
+     -0.0023108931873290217,
+     -1.4550724257490366e-05
     ]
    },
    "bayes_minus_league_average_logloss": {
-    "diff": -0.011220878820038997,
+    "diff": -0.011291622032116644,
     "ci95": [
-     -0.014582023736721642,
-     -0.00781505465255758
+     -0.01457576481336116,
+     -0.007869302068365185
     ]
    },
    "sparse_batter_slice": {
     "n": 3635,
-    "bayes": 1.5982582532714529,
+    "bayes": 1.5979887473901835,
     "historical_average": 1.7167975909204747,
+    "smoothed_average": 1.600285502941037,
     "league_average": 1.6095615896852442
    }
   },
   "2022": {
    "n_train": 207881,
    "n_test": 17912,
-   "fit_seconds": 46.7,
+   "fit_seconds": 62.8,
+   "smoothed_prior_balls": 500,
    "train_dates": [
     "2008-04-18",
     "2021-10-15"
@@ -2738,459 +3649,473 @@
     "2022-05-29"
    ],
    "model_diagnostics": {
+    "convergence": {
+     "alpha": {
+      "min_ess": 100.17352358527548,
+      "max_split_rhat": 1.0148837566375732
+     },
+     "s_bat": {
+      "min_ess": 150.25106404247342,
+      "max_split_rhat": 1.0084021091461182
+     },
+     "s_bowl": {
+      "min_ess": 127.37050942086111,
+      "max_split_rhat": 1.009722113609314
+     }
+    },
     "n_balls": 207881,
     "n_pairs": 22220,
     "n_batters": 561,
     "n_bowlers": 440,
     "divergences": 0,
     "mean_s_bat": [
-     0.20399999618530273,
-     0.28999999165534973,
-     0.3880000114440918,
+     0.20600000023841858,
+     0.28700000047683716,
+     0.3959999978542328,
      0.2290000021457672,
-     0.5070000290870667,
-     0.3400000035762787,
-     0.20600000023841858
+     0.5130000114440918,
+     0.3440000116825104,
+     0.20399999618530273
     ],
     "mean_s_bowl": [
-     0.2680000066757202,
-     0.20399999618530273,
-     0.2070000022649765,
-     0.23100000619888306,
-     0.28700000047683716,
-     0.12200000137090683,
-     0.335999995470047
+     0.2669999897480011,
+     0.20000000298023224,
+     0.2280000001192093,
+     0.2290000021457672,
+     0.2840000092983246,
+     0.12099999934434891,
+     0.3370000123977661
     ]
    },
    "share_test_balls_unseen_batter": 0.11400178651183568,
    "methods": {
     "bayes": {
-     "log_loss": 1.6286346781308063,
-     "ece": 0.015439144515188545,
+     "log_loss": 1.6287032573203744,
+     "ece": 0.014846502213686344,
      "ece_by_class": {
-      "dot": 0.014736242373106348,
-      "1": 0.023188131908607062,
-      "2": 0.010444054500596395,
-      "3": 0.0011980293742389675,
-      "4": 0.0067217476125796555,
-      "6": 0.012070818913004669,
-      "wicket": 0.0050820531360946195,
-      "extra": 0.006905665134977063
+      "dot": 0.013959747906997874,
+      "1": 0.022291652455820567,
+      "2": 0.01067309879291405,
+      "3": 0.0008364807202399815,
+      "4": 0.006660088238305327,
+      "6": 0.01194610827222364,
+      "wicket": 0.004568318395399342,
+      "extra": 0.0067444050561186
      },
      "calibration": {
       "dot": [
        {
-        "mean_pred": 0.2434,
-        "observed": 0.24833,
+        "mean_pred": 0.24339,
+        "observed": 0.24498,
         "n": 1792
        },
        {
-        "mean_pred": 0.26457,
-        "observed": 0.26228,
+        "mean_pred": 0.26483,
+        "observed": 0.26451,
         "n": 1792
        },
        {
-        "mean_pred": 0.27499,
-        "observed": 0.30709,
+        "mean_pred": 0.27495,
+        "observed": 0.30318,
         "n": 1791
        },
        {
-        "mean_pred": 0.28344,
-        "observed": 0.27136,
+        "mean_pred": 0.28354,
+        "observed": 0.28029,
         "n": 1791
        },
        {
-        "mean_pred": 0.29069,
-        "observed": 0.29648,
+        "mean_pred": 0.29063,
+        "observed": 0.30486,
         "n": 1791
        },
        {
-        "mean_pred": 0.29716,
-        "observed": 0.30374,
+        "mean_pred": 0.29715,
+        "observed": 0.29034,
         "n": 1791
        },
        {
-        "mean_pred": 0.30421,
-        "observed": 0.34283,
+        "mean_pred": 0.30402,
+        "observed": 0.34338,
         "n": 1791
        },
        {
-        "mean_pred": 0.31153,
-        "observed": 0.33277,
+        "mean_pred": 0.31143,
+        "observed": 0.32998,
         "n": 1791
        },
        {
-        "mean_pred": 0.3223,
-        "observed": 0.33445,
+        "mean_pred": 0.32229,
+        "observed": 0.34338,
         "n": 1791
        },
        {
-        "mean_pred": 0.3424,
-        "observed": 0.35399,
+        "mean_pred": 0.34223,
+        "observed": 0.34841,
         "n": 1791
        }
       ],
       "1": [
        {
-        "mean_pred": 0.28411,
+        "mean_pred": 0.28395,
         "observed": 0.25056,
         "n": 1792
        },
        {
-        "mean_pred": 0.31446,
-        "observed": 0.30469,
+        "mean_pred": 0.31438,
+        "observed": 0.29576,
         "n": 1792
        },
        {
-        "mean_pred": 0.3324,
-        "observed": 0.29704,
+        "mean_pred": 0.33253,
+        "observed": 0.30653,
         "n": 1791
        },
        {
-        "mean_pred": 0.35035,
-        "observed": 0.31826,
+        "mean_pred": 0.35024,
+        "observed": 0.31547,
         "n": 1791
        },
        {
-        "mean_pred": 0.36702,
-        "observed": 0.30597,
+        "mean_pred": 0.36683,
+        "observed": 0.31491,
         "n": 1791
        },
        {
-        "mean_pred": 0.37982,
-        "observed": 0.37018,
+        "mean_pred": 0.38004,
+        "observed": 0.36013,
         "n": 1791
        },
        {
-        "mean_pred": 0.39695,
-        "observed": 0.35902,
+        "mean_pred": 0.39716,
+        "observed": 0.36125,
         "n": 1791
        },
        {
-        "mean_pred": 0.41556,
-        "observed": 0.41429,
+        "mean_pred": 0.41574,
+        "observed": 0.41709,
         "n": 1791
        },
        {
-        "mean_pred": 0.43841,
-        "observed": 0.445,
+        "mean_pred": 0.43874,
+        "observed": 0.4383,
         "n": 1791
        },
        {
-        "mean_pred": 0.48258,
-        "observed": 0.47795,
+        "mean_pred": 0.48357,
+        "observed": 0.48297,
         "n": 1791
        }
       ],
       "2": [
        {
-        "mean_pred": 0.04485,
-        "observed": 0.05525,
+        "mean_pred": 0.04497,
+        "observed": 0.0558,
         "n": 1792
        },
        {
-        "mean_pred": 0.05196,
-        "observed": 0.0519,
+        "mean_pred": 0.05198,
+        "observed": 0.05022,
         "n": 1792
        },
        {
-        "mean_pred": 0.05554,
-        "observed": 0.0603,
+        "mean_pred": 0.05558,
+        "observed": 0.06309,
         "n": 1791
        },
        {
-        "mean_pred": 0.0583,
+        "mean_pred": 0.05831,
         "observed": 0.05025,
         "n": 1791
        },
        {
-        "mean_pred": 0.06134,
-        "observed": 0.06365,
+        "mean_pred": 0.06142,
+        "observed": 0.05807,
         "n": 1791
        },
        {
-        "mean_pred": 0.06394,
-        "observed": 0.05193,
-        "n": 1791
-       },
-       {
-        "mean_pred": 0.06722,
-        "observed": 0.05639,
-        "n": 1791
-       },
-       {
-        "mean_pred": 0.07117,
+        "mean_pred": 0.064,
         "observed": 0.05918,
         "n": 1791
        },
        {
-        "mean_pred": 0.07639,
-        "observed": 0.05751,
+        "mean_pred": 0.06727,
+        "observed": 0.05304,
         "n": 1791
        },
        {
-        "mean_pred": 0.08658,
-        "observed": 0.06142,
+        "mean_pred": 0.07122,
+        "observed": 0.05863,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.07643,
+        "observed": 0.05695,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.08663,
+        "observed": 0.06253,
         "n": 1791
        }
       ],
       "3": [
        {
-        "mean_pred": 0.00208,
-        "observed": 0.00167,
-        "n": 1792
-       },
-       {
-        "mean_pred": 0.00249,
+        "mean_pred": 0.00206,
         "observed": 0.00223,
         "n": 1792
        },
        {
-        "mean_pred": 0.00272,
+        "mean_pred": 0.00247,
+        "observed": 0.00112,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.00269,
+        "observed": 0.00279,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.00285,
         "observed": 0.00168,
         "n": 1791
        },
        {
-        "mean_pred": 0.00288,
-        "observed": 0.00223,
+        "mean_pred": 0.003,
+        "observed": 0.00391,
         "n": 1791
        },
        {
-        "mean_pred": 0.00303,
+        "mean_pred": 0.00314,
         "observed": 0.00447,
         "n": 1791
        },
        {
-        "mean_pred": 0.00316,
-        "observed": 0.00168,
+        "mean_pred": 0.00333,
+        "observed": 0.00503,
         "n": 1791
        },
        {
-        "mean_pred": 0.00336,
-        "observed": 0.00726,
+        "mean_pred": 0.00358,
+        "observed": 0.00335,
         "n": 1791
        },
        {
-        "mean_pred": 0.0036,
+        "mean_pred": 0.00398,
         "observed": 0.00279,
         "n": 1791
        },
        {
-        "mean_pred": 0.00397,
-        "observed": 0.00279,
-        "n": 1791
-       },
-       {
-        "mean_pred": 0.00478,
-        "observed": 0.00558,
+        "mean_pred": 0.00482,
+        "observed": 0.00503,
         "n": 1791
        }
       ],
       "4": [
        {
-        "mean_pred": 0.06216,
-        "observed": 0.06027,
+        "mean_pred": 0.06188,
+        "observed": 0.06083,
         "n": 1792
        },
        {
-        "mean_pred": 0.07544,
+        "mean_pred": 0.07517,
         "observed": 0.07087,
         "n": 1792
        },
        {
-        "mean_pred": 0.08796,
-        "observed": 0.09994,
+        "mean_pred": 0.08775,
+        "observed": 0.09771,
         "n": 1791
        },
        {
-        "mean_pred": 0.097,
-        "observed": 0.10888,
+        "mean_pred": 0.09672,
+        "observed": 0.11446,
         "n": 1791
        },
        {
-        "mean_pred": 0.10334,
-        "observed": 0.11111,
+        "mean_pred": 0.10318,
+        "observed": 0.10664,
         "n": 1791
        },
        {
-        "mean_pred": 0.1112,
-        "observed": 0.12004,
-        "n": 1791
-       },
-       {
-        "mean_pred": 0.11904,
+        "mean_pred": 0.11118,
         "observed": 0.12172,
         "n": 1791
        },
        {
-        "mean_pred": 0.12755,
-        "observed": 0.13568,
+        "mean_pred": 0.11884,
+        "observed": 0.11949,
         "n": 1791
        },
        {
-        "mean_pred": 0.13847,
-        "observed": 0.14126,
+        "mean_pred": 0.12754,
+        "observed": 0.13903,
         "n": 1791
        },
        {
-        "mean_pred": 0.15967,
+        "mean_pred": 0.13845,
+        "observed": 0.13903,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.15983,
         "observed": 0.15299,
         "n": 1791
        }
       ],
       "6": [
        {
-        "mean_pred": 0.02651,
-        "observed": 0.03627,
+        "mean_pred": 0.02664,
+        "observed": 0.03739,
         "n": 1792
        },
        {
-        "mean_pred": 0.03268,
-        "observed": 0.04408,
+        "mean_pred": 0.0327,
+        "observed": 0.04297,
         "n": 1792
        },
        {
-        "mean_pred": 0.03675,
-        "observed": 0.06644,
+        "mean_pred": 0.03676,
+        "observed": 0.06477,
         "n": 1791
        },
        {
-        "mean_pred": 0.04012,
-        "observed": 0.05863,
-        "n": 1791
-       },
-       {
-        "mean_pred": 0.04371,
-        "observed": 0.04188,
-        "n": 1791
-       },
-       {
-        "mean_pred": 0.0477,
-        "observed": 0.05918,
-        "n": 1791
-       },
-       {
-        "mean_pred": 0.05301,
+        "mean_pred": 0.04005,
         "observed": 0.05974,
         "n": 1791
        },
        {
-        "mean_pred": 0.05854,
-        "observed": 0.07649,
+        "mean_pred": 0.04355,
+        "observed": 0.04188,
         "n": 1791
        },
        {
-        "mean_pred": 0.06653,
-        "observed": 0.06365,
+        "mean_pred": 0.04756,
+        "observed": 0.06142,
         "n": 1791
        },
        {
-        "mean_pred": 0.09421,
-        "observed": 0.08375,
+        "mean_pred": 0.0529,
+        "observed": 0.06477,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.05844,
+        "observed": 0.06924,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.06641,
+        "observed": 0.06477,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.09409,
+        "observed": 0.08319,
         "n": 1791
        }
       ],
       "wicket": [
        {
-        "mean_pred": 0.03288,
-        "observed": 0.03516,
+        "mean_pred": 0.03294,
+        "observed": 0.0346,
         "n": 1792
        },
        {
-        "mean_pred": 0.03817,
-        "observed": 0.03516,
+        "mean_pred": 0.03815,
+        "observed": 0.03739,
         "n": 1792
        },
        {
-        "mean_pred": 0.04147,
-        "observed": 0.04802,
+        "mean_pred": 0.04146,
+        "observed": 0.0469,
         "n": 1791
        },
        {
-        "mean_pred": 0.04528,
-        "observed": 0.04802,
+        "mean_pred": 0.04525,
+        "observed": 0.04858,
         "n": 1791
        },
        {
-        "mean_pred": 0.04939,
-        "observed": 0.04467,
+        "mean_pred": 0.04937,
+        "observed": 0.04858,
         "n": 1791
        },
        {
-        "mean_pred": 0.05395,
-        "observed": 0.05528,
+        "mean_pred": 0.0539,
+        "observed": 0.05025,
         "n": 1791
        },
        {
-        "mean_pred": 0.05878,
-        "observed": 0.04969,
+        "mean_pred": 0.05875,
+        "observed": 0.04746,
         "n": 1791
        },
        {
-        "mean_pred": 0.06305,
+        "mean_pred": 0.06309,
         "observed": 0.05639,
         "n": 1791
        },
        {
-        "mean_pred": 0.06885,
-        "observed": 0.06198,
+        "mean_pred": 0.0689,
+        "observed": 0.0603,
         "n": 1791
        },
        {
-        "mean_pred": 0.08129,
-        "observed": 0.0737,
+        "mean_pred": 0.08108,
+        "observed": 0.07761,
         "n": 1791
        }
       ],
       "extra": [
        {
-        "mean_pred": 0.02916,
-        "observed": 0.02734,
+        "mean_pred": 0.02915,
+        "observed": 0.02846,
         "n": 1792
        },
        {
-        "mean_pred": 0.03582,
-        "observed": 0.0346,
+        "mean_pred": 0.03581,
+        "observed": 0.03404,
         "n": 1792
        },
        {
-        "mean_pred": 0.04086,
-        "observed": 0.04578,
+        "mean_pred": 0.04099,
+        "observed": 0.0469,
         "n": 1791
        },
        {
-        "mean_pred": 0.04545,
+        "mean_pred": 0.04559,
         "observed": 0.05863,
         "n": 1791
        },
        {
-        "mean_pred": 0.0499,
-        "observed": 0.05863,
+        "mean_pred": 0.04994,
+        "observed": 0.05807,
         "n": 1791
        },
        {
-        "mean_pred": 0.05348,
+        "mean_pred": 0.05354,
         "observed": 0.06756,
         "n": 1791
        },
        {
-        "mean_pred": 0.0567,
+        "mean_pred": 0.05664,
         "observed": 0.06588,
         "n": 1791
        },
        {
-        "mean_pred": 0.0619,
-        "observed": 0.06979,
+        "mean_pred": 0.06191,
+        "observed": 0.067,
         "n": 1791
        },
        {
-        "mean_pred": 0.06753,
-        "observed": 0.07203,
+        "mean_pred": 0.06762,
+        "observed": 0.07259,
         "n": 1791
        },
        {
-        "mean_pred": 0.0791,
-        "observed": 0.08264,
+        "mean_pred": 0.07916,
+        "observed": 0.08375,
         "n": 1791
        }
       ]
@@ -3623,6 +4548,438 @@
        {
         "mean_pred": 0.1108,
         "observed": 0.08375,
+        "n": 1791
+       }
+      ]
+     }
+    },
+    "smoothed_average": {
+     "log_loss": 1.6301521373904329,
+     "ece": 0.019819073601828458,
+     "ece_by_class": {
+      "dot": 0.014812469371724923,
+      "1": 0.03492095345175769,
+      "2": 0.009258093626677382,
+      "3": 0.0012124755361629367,
+      "4": 0.009845181281944258,
+      "6": 0.00887586375984956,
+      "wicket": 0.004902736780875355,
+      "extra": 0.00886373365417399
+     },
+     "calibration": {
+      "dot": [
+       {
+        "mean_pred": 0.24963,
+        "observed": 0.24888,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.2683,
+        "observed": 0.27344,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.27761,
+        "observed": 0.28811,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.28497,
+        "observed": 0.30486,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.29177,
+        "observed": 0.27806,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.29822,
+        "observed": 0.32663,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.303,
+        "observed": 0.33166,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.30838,
+        "observed": 0.31044,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.31641,
+        "observed": 0.34673,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.3358,
+        "observed": 0.3445,
+        "n": 1791
+       }
+      ],
+      "1": [
+       {
+        "mean_pred": 0.31368,
+        "observed": 0.24944,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.33619,
+        "observed": 0.30469,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.35054,
+        "observed": 0.30374,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.36222,
+        "observed": 0.30262,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.37078,
+        "observed": 0.33613,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.38095,
+        "observed": 0.35958,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.3925,
+        "observed": 0.35734,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.40437,
+        "observed": 0.41485,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.42043,
+        "observed": 0.42881,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.44877,
+        "observed": 0.48576,
+        "n": 1791
+       }
+      ],
+      "2": [
+       {
+        "mean_pred": 0.04764,
+        "observed": 0.05246,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.05422,
+        "observed": 0.0558,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.05705,
+        "observed": 0.05974,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.05989,
+        "observed": 0.0536,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.06234,
+        "observed": 0.05863,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.06434,
+        "observed": 0.0536,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.06721,
+        "observed": 0.05081,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.07059,
+        "observed": 0.06309,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.07508,
+        "observed": 0.05472,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.08383,
+        "observed": 0.06533,
+        "n": 1791
+       }
+      ],
+      "3": [
+       {
+        "mean_pred": 0.00093,
+        "observed": 0.00167,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.00156,
+        "observed": 0.00335,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.00194,
+        "observed": 0.00168,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.00228,
+        "observed": 0.00168,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.0026,
+        "observed": 0.00335,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.00291,
+        "observed": 0.00391,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.00326,
+        "observed": 0.00614,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.00369,
+        "observed": 0.00279,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.0045,
+        "observed": 0.00391,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.00651,
+        "observed": 0.00391,
+        "n": 1791
+       }
+      ],
+      "4": [
+       {
+        "mean_pred": 0.07468,
+        "observed": 0.05692,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.08636,
+        "observed": 0.06752,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.09719,
+        "observed": 0.10888,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.10498,
+        "observed": 0.1072,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.11081,
+        "observed": 0.10944,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.11451,
+        "observed": 0.13456,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.11991,
+        "observed": 0.11669,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.12544,
+        "observed": 0.14182,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.13366,
+        "observed": 0.12842,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.14965,
+        "observed": 0.15131,
+        "n": 1791
+       }
+      ],
+      "6": [
+       {
+        "mean_pred": 0.0326,
+        "observed": 0.04129,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.0394,
+        "observed": 0.05078,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.04282,
+        "observed": 0.04188,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.04514,
+        "observed": 0.05472,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.0471,
+        "observed": 0.05081,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.04964,
+        "observed": 0.06533,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.05256,
+        "observed": 0.06588,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.05644,
+        "observed": 0.06924,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.06181,
+        "observed": 0.07203,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.08058,
+        "observed": 0.07817,
+        "n": 1791
+       }
+      ],
+      "wicket": [
+       {
+        "mean_pred": 0.03412,
+        "observed": 0.03348,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.03895,
+        "observed": 0.04408,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.04204,
+        "observed": 0.04578,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.04473,
+        "observed": 0.05472,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.04706,
+        "observed": 0.05695,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.04936,
+        "observed": 0.05304,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.05148,
+        "observed": 0.04578,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.05415,
+        "observed": 0.04746,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.05761,
+        "observed": 0.05974,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.06557,
+        "observed": 0.067,
+        "n": 1791
+       }
+      ],
+      "extra": [
+       {
+        "mean_pred": 0.03128,
+        "observed": 0.02846,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.03783,
+        "observed": 0.03627,
+        "n": 1792
+       },
+       {
+        "mean_pred": 0.04185,
+        "observed": 0.04634,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.04537,
+        "observed": 0.05974,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.04871,
+        "observed": 0.05863,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.05175,
+        "observed": 0.0536,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.0544,
+        "observed": 0.07594,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.058,
+        "observed": 0.06477,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.06238,
+        "observed": 0.07873,
+        "n": 1791
+       },
+       {
+        "mean_pred": 0.07142,
+        "observed": 0.0804,
         "n": 1791
        }
       ]
@@ -4062,23 +5419,31 @@
     }
    },
    "bayes_minus_historical_average_logloss": {
-    "diff": -0.10472057418853688,
+    "diff": -0.1046519949989688,
     "ci95": [
-     -0.1478569681275661,
-     -0.07189645154435277
+     -0.1477787045247573,
+     -0.07181048382320872
+    ]
+   },
+   "bayes_minus_smoothed_average_logloss": {
+    "diff": -0.0014488800700584625,
+    "ci95": [
+     -0.0028619505225122377,
+     -5.400699423757592e-05
     ]
    },
    "bayes_minus_league_average_logloss": {
-    "diff": -0.015017006351127021,
+    "diff": -0.014948427161558944,
     "ci95": [
-     -0.018013619980261072,
-     -0.011932349316434923
+     -0.01796693264025048,
+     -0.011815737416888263
     ]
    },
    "sparse_batter_slice": {
     "n": 5332,
-    "bayes": 1.650420975958852,
+    "bayes": 1.6505615920297008,
     "historical_average": 1.9246902957557939,
+    "smoothed_average": 1.651280518647817,
     "league_average": 1.6632005548803652
    }
   }
@@ -4086,432 +5451,432 @@
  "pooled": {
   "n_test": 46835,
   "bayes": {
-   "log_loss": 1.6054502420591366,
-   "ece": 0.008717790891865619,
+   "log_loss": 1.6054559403369943,
+   "ece": 0.008754631592073044,
    "ece_by_class": {
-    "dot": 0.007144568488284464,
-    "1": 0.013684501430148084,
-    "2": 0.005078334742799517,
-    "3": 0.0007691514405269892,
-    "4": 0.003683855264633784,
-    "6": 0.007648359908599638,
-    "wicket": 0.004186548095406274,
-    "extra": 0.003069876743905509
+    "dot": 0.00622598777125177,
+    "1": 0.01440272349913993,
+    "2": 0.005347814598820999,
+    "3": 0.0005224904173741758,
+    "4": 0.0037827026320214744,
+    "6": 0.007898193714195948,
+    "wicket": 0.00410030135975359,
+    "extra": 0.0032336900918016917
    },
    "calibration": {
     "dot": [
      {
-      "mean_pred": 0.24277,
-      "observed": 0.25705,
+      "mean_pred": 0.24286,
+      "observed": 0.25747,
       "n": 4684
      },
      {
-      "mean_pred": 0.26337,
-      "observed": 0.25363,
+      "mean_pred": 0.26358,
+      "observed": 0.25491,
       "n": 4684
      },
      {
-      "mean_pred": 0.27451,
-      "observed": 0.28437,
+      "mean_pred": 0.2746,
+      "observed": 0.28053,
       "n": 4684
      },
      {
-      "mean_pred": 0.28306,
-      "observed": 0.28074,
+      "mean_pred": 0.28327,
+      "observed": 0.28459,
       "n": 4684
      },
      {
-      "mean_pred": 0.29047,
-      "observed": 0.29697,
+      "mean_pred": 0.29048,
+      "observed": 0.29825,
       "n": 4684
      },
      {
-      "mean_pred": 0.29735,
-      "observed": 0.30066,
+      "mean_pred": 0.29743,
+      "observed": 0.29938,
       "n": 4683
      },
      {
-      "mean_pred": 0.30485,
-      "observed": 0.31091,
+      "mean_pred": 0.30481,
+      "observed": 0.30963,
       "n": 4683
      },
      {
-      "mean_pred": 0.31337,
+      "mean_pred": 0.31336,
       "observed": 0.32799,
       "n": 4683
      },
      {
-      "mean_pred": 0.32516,
-      "observed": 0.32906,
+      "mean_pred": 0.32518,
+      "observed": 0.32757,
       "n": 4683
      },
      {
-      "mean_pred": 0.34999,
-      "observed": 0.34914,
+      "mean_pred": 0.35003,
+      "observed": 0.3502,
       "n": 4683
      }
     ],
     "1": [
      {
-      "mean_pred": 0.27552,
-      "observed": 0.29441,
+      "mean_pred": 0.27534,
+      "observed": 0.29675,
       "n": 4684
      },
      {
-      "mean_pred": 0.31152,
-      "observed": 0.31063,
+      "mean_pred": 0.3114,
+      "observed": 0.30978,
       "n": 4684
      },
      {
-      "mean_pred": 0.33121,
-      "observed": 0.32536,
+      "mean_pred": 0.33107,
+      "observed": 0.326,
       "n": 4684
      },
      {
-      "mean_pred": 0.34863,
-      "observed": 0.33262,
+      "mean_pred": 0.34845,
+      "observed": 0.33113,
       "n": 4684
      },
      {
-      "mean_pred": 0.36487,
-      "observed": 0.34458,
+      "mean_pred": 0.36477,
+      "observed": 0.34223,
       "n": 4684
      },
      {
-      "mean_pred": 0.37958,
-      "observed": 0.36003,
+      "mean_pred": 0.37962,
+      "observed": 0.36088,
       "n": 4683
      },
      {
-      "mean_pred": 0.39721,
-      "observed": 0.37946,
+      "mean_pred": 0.39729,
+      "observed": 0.3786,
       "n": 4683
      },
      {
-      "mean_pred": 0.41621,
-      "observed": 0.42622,
+      "mean_pred": 0.41634,
+      "observed": 0.42878,
       "n": 4683
      },
      {
-      "mean_pred": 0.4395,
-      "observed": 0.46295,
+      "mean_pred": 0.43971,
+      "observed": 0.4606,
       "n": 4683
      },
      {
-      "mean_pred": 0.48036,
-      "observed": 0.48452,
+      "mean_pred": 0.48073,
+      "observed": 0.48601,
       "n": 4683
      }
     ],
     "2": [
      {
-      "mean_pred": 0.04339,
+      "mean_pred": 0.04359,
       "observed": 0.05124,
       "n": 4684
      },
      {
-      "mean_pred": 0.05139,
-      "observed": 0.05551,
+      "mean_pred": 0.05149,
+      "observed": 0.05465,
       "n": 4684
      },
      {
-      "mean_pred": 0.05527,
-      "observed": 0.057,
+      "mean_pred": 0.05536,
+      "observed": 0.05956,
       "n": 4684
      },
      {
-      "mean_pred": 0.05833,
-      "observed": 0.05722,
+      "mean_pred": 0.0584,
+      "observed": 0.05658,
       "n": 4684
      },
      {
-      "mean_pred": 0.06149,
-      "observed": 0.06255,
+      "mean_pred": 0.06163,
+      "observed": 0.0585,
       "n": 4684
      },
      {
-      "mean_pred": 0.06435,
-      "observed": 0.06,
+      "mean_pred": 0.06443,
+      "observed": 0.06513,
       "n": 4683
      },
      {
-      "mean_pred": 0.06763,
-      "observed": 0.06171,
+      "mean_pred": 0.06767,
+      "observed": 0.06193,
       "n": 4683
      },
      {
-      "mean_pred": 0.07155,
-      "observed": 0.06961,
+      "mean_pred": 0.07159,
+      "observed": 0.06726,
       "n": 4683
      },
      {
-      "mean_pred": 0.07673,
-      "observed": 0.0694,
+      "mean_pred": 0.07676,
+      "observed": 0.06919,
       "n": 4683
      },
      {
-      "mean_pred": 0.0869,
-      "observed": 0.07154,
+      "mean_pred": 0.08691,
+      "observed": 0.07175,
       "n": 4683
      }
     ],
     "3": [
      {
       "mean_pred": 0.0021,
-      "observed": 0.00192,
-      "n": 4684
-     },
-     {
-      "mean_pred": 0.00254,
       "observed": 0.00213,
       "n": 4684
      },
      {
-      "mean_pred": 0.00277,
+      "mean_pred": 0.00254,
       "observed": 0.00192,
       "n": 4684
      },
      {
-      "mean_pred": 0.00294,
-      "observed": 0.0032,
+      "mean_pred": 0.00276,
+      "observed": 0.00213,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.00293,
+      "observed": 0.00299,
       "n": 4684
      },
      {
       "mean_pred": 0.0031,
-      "observed": 0.00171,
+      "observed": 0.00235,
       "n": 4684
      },
      {
-      "mean_pred": 0.00327,
-      "observed": 0.00448,
+      "mean_pred": 0.00326,
+      "observed": 0.00363,
       "n": 4683
      },
      {
-      "mean_pred": 0.00347,
-      "observed": 0.00448,
+      "mean_pred": 0.00345,
+      "observed": 0.00427,
       "n": 4683
      },
      {
-      "mean_pred": 0.00373,
-      "observed": 0.00235,
+      "mean_pred": 0.00372,
+      "observed": 0.00299,
       "n": 4683
      },
      {
       "mean_pred": 0.00412,
-      "observed": 0.00406,
+      "observed": 0.00363,
       "n": 4683
      },
      {
-      "mean_pred": 0.00498,
-      "observed": 0.00406,
+      "mean_pred": 0.005,
+      "observed": 0.00427,
       "n": 4683
      }
     ],
     "4": [
      {
-      "mean_pred": 0.06472,
-      "observed": 0.06405,
+      "mean_pred": 0.06454,
+      "observed": 0.06469,
       "n": 4684
      },
      {
-      "mean_pred": 0.07833,
-      "observed": 0.0728,
+      "mean_pred": 0.07815,
+      "observed": 0.07216,
       "n": 4684
      },
      {
-      "mean_pred": 0.08922,
-      "observed": 0.08945,
+      "mean_pred": 0.08903,
+      "observed": 0.08988,
       "n": 4684
      },
      {
-      "mean_pred": 0.09825,
-      "observed": 0.10632,
+      "mean_pred": 0.09806,
+      "observed": 0.10717,
       "n": 4684
      },
      {
-      "mean_pred": 0.1056,
-      "observed": 0.10995,
+      "mean_pred": 0.10552,
+      "observed": 0.10675,
       "n": 4684
      },
      {
-      "mean_pred": 0.11295,
-      "observed": 0.11019,
+      "mean_pred": 0.11288,
+      "observed": 0.11061,
       "n": 4683
      },
      {
-      "mean_pred": 0.1205,
-      "observed": 0.12044,
+      "mean_pred": 0.12034,
+      "observed": 0.12449,
       "n": 4683
      },
      {
-      "mean_pred": 0.12903,
-      "observed": 0.13111,
+      "mean_pred": 0.12898,
+      "observed": 0.12812,
       "n": 4683
      },
      {
-      "mean_pred": 0.13952,
-      "observed": 0.14115,
+      "mean_pred": 0.13944,
+      "observed": 0.14136,
       "n": 4683
      },
      {
-      "mean_pred": 0.16072,
-      "observed": 0.14926,
+      "mean_pred": 0.16078,
+      "observed": 0.14948,
       "n": 4683
      }
     ],
     "6": [
      {
-      "mean_pred": 0.02615,
-      "observed": 0.03373,
+      "mean_pred": 0.02622,
+      "observed": 0.03459,
       "n": 4684
      },
      {
-      "mean_pred": 0.03298,
-      "observed": 0.04227,
+      "mean_pred": 0.03294,
+      "observed": 0.0412,
       "n": 4684
      },
      {
-      "mean_pred": 0.03737,
-      "observed": 0.05102,
+      "mean_pred": 0.03731,
+      "observed": 0.05081,
       "n": 4684
      },
      {
-      "mean_pred": 0.04092,
-      "observed": 0.04633,
+      "mean_pred": 0.04082,
+      "observed": 0.0474,
       "n": 4684
      },
      {
-      "mean_pred": 0.04469,
-      "observed": 0.04483,
+      "mean_pred": 0.04461,
+      "observed": 0.04249,
       "n": 4684
      },
      {
-      "mean_pred": 0.04889,
-      "observed": 0.05296,
+      "mean_pred": 0.0488,
+      "observed": 0.05253,
       "n": 4683
      },
      {
-      "mean_pred": 0.05377,
-      "observed": 0.05701,
+      "mean_pred": 0.05368,
+      "observed": 0.0583,
       "n": 4683
      },
      {
-      "mean_pred": 0.05977,
+      "mean_pred": 0.05976,
       "observed": 0.06214,
       "n": 4683
      },
      {
-      "mean_pred": 0.06998,
-      "observed": 0.05744,
+      "mean_pred": 0.06992,
+      "observed": 0.0583,
       "n": 4683
      },
      {
-      "mean_pred": 0.09764,
+      "mean_pred": 0.09724,
       "observed": 0.07944,
       "n": 4683
      }
     ],
     "wicket": [
      {
-      "mean_pred": 0.03338,
-      "observed": 0.03032,
+      "mean_pred": 0.03347,
+      "observed": 0.03074,
       "n": 4684
      },
      {
-      "mean_pred": 0.03766,
-      "observed": 0.038,
+      "mean_pred": 0.03774,
+      "observed": 0.03757,
       "n": 4684
      },
      {
-      "mean_pred": 0.04062,
+      "mean_pred": 0.04067,
       "observed": 0.03992,
       "n": 4684
      },
      {
-      "mean_pred": 0.04347,
-      "observed": 0.04569,
+      "mean_pred": 0.04353,
+      "observed": 0.04547,
       "n": 4684
      },
      {
       "mean_pred": 0.04708,
-      "observed": 0.05124,
+      "observed": 0.05145,
       "n": 4684
      },
      {
       "mean_pred": 0.05132,
-      "observed": 0.04783,
+      "observed": 0.0489,
       "n": 4683
      },
      {
-      "mean_pred": 0.0564,
-      "observed": 0.04634,
+      "mean_pred": 0.05634,
+      "observed": 0.0457,
       "n": 4683
      },
      {
-      "mean_pred": 0.06148,
-      "observed": 0.05936,
+      "mean_pred": 0.06143,
+      "observed": 0.05787,
       "n": 4683
      },
      {
-      "mean_pred": 0.06708,
-      "observed": 0.0583,
+      "mean_pred": 0.06706,
+      "observed": 0.05766,
       "n": 4683
      },
      {
-      "mean_pred": 0.07974,
-      "observed": 0.07282,
+      "mean_pred": 0.07954,
+      "observed": 0.07452,
       "n": 4683
      }
     ],
     "extra": [
      {
-      "mean_pred": 0.02735,
-      "observed": 0.02818,
+      "mean_pred": 0.02738,
+      "observed": 0.02797,
       "n": 4684
      },
      {
-      "mean_pred": 0.03438,
-      "observed": 0.03373,
+      "mean_pred": 0.0344,
+      "observed": 0.0333,
       "n": 4684
      },
      {
-      "mean_pred": 0.03942,
-      "observed": 0.03971,
+      "mean_pred": 0.03948,
+      "observed": 0.03992,
       "n": 4684
      },
      {
-      "mean_pred": 0.04419,
-      "observed": 0.05295,
+      "mean_pred": 0.04423,
+      "observed": 0.05209,
       "n": 4684
      },
      {
-      "mean_pred": 0.04846,
-      "observed": 0.05465,
+      "mean_pred": 0.04853,
+      "observed": 0.05658,
       "n": 4684
      },
      {
-      "mean_pred": 0.05261,
-      "observed": 0.05338,
+      "mean_pred": 0.05266,
+      "observed": 0.05317,
       "n": 4683
      },
      {
-      "mean_pred": 0.05626,
-      "observed": 0.06129,
+      "mean_pred": 0.05629,
+      "observed": 0.06086,
       "n": 4683
      },
      {
       "mean_pred": 0.06137,
-      "observed": 0.0647,
+      "observed": 0.06513,
       "n": 4683
      },
      {
-      "mean_pred": 0.06714,
+      "mean_pred": 0.06722,
       "observed": 0.06406,
       "n": 4683
      },
      {
-      "mean_pred": 0.08015,
-      "observed": 0.07837,
+      "mean_pred": 0.08024,
+      "observed": 0.07794,
       "n": 4683
      }
     ]
@@ -4949,6 +6314,438 @@
     ]
    }
   },
+  "smoothed_average": {
+   "log_loss": 1.6065647831004635,
+   "ece": 0.011067365659672757,
+   "ece_by_class": {
+    "dot": 0.008179646995076145,
+    "1": 0.01892046879874726,
+    "2": 0.005746743428654164,
+    "3": 0.0011770483813802845,
+    "4": 0.0050873275197924755,
+    "6": 0.005279350355695727,
+    "wicket": 0.0026283379543937304,
+    "extra": 0.004897565405229094
+   },
+   "calibration": {
+    "dot": [
+     {
+      "mean_pred": 0.23961,
+      "observed": 0.24829,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.26154,
+      "observed": 0.2722,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.27249,
+      "observed": 0.28459,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.28159,
+      "observed": 0.29227,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.28926,
+      "observed": 0.28736,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.29648,
+      "observed": 0.30771,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.30317,
+      "observed": 0.30664,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.31068,
+      "observed": 0.32586,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.32265,
+      "observed": 0.31817,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.35084,
+      "observed": 0.34743,
+      "n": 4683
+     }
+    ],
+    "1": [
+     {
+      "mean_pred": 0.30009,
+      "observed": 0.29099,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.33035,
+      "observed": 0.31063,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.34631,
+      "observed": 0.32494,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.35969,
+      "observed": 0.33348,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.37088,
+      "observed": 0.35184,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.38278,
+      "observed": 0.37177,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.39564,
+      "observed": 0.37668,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.40914,
+      "observed": 0.41597,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.4269,
+      "observed": 0.45078,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.46062,
+      "observed": 0.4937,
+      "n": 4683
+     }
+    ],
+    "2": [
+     {
+      "mean_pred": 0.04298,
+      "observed": 0.04974,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.05159,
+      "observed": 0.05764,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.05562,
+      "observed": 0.05999,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.05891,
+      "observed": 0.05871,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.06209,
+      "observed": 0.05231,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.06471,
+      "observed": 0.06064,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.06799,
+      "observed": 0.06449,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.07162,
+      "observed": 0.06662,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.07666,
+      "observed": 0.0726,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.08669,
+      "observed": 0.07303,
+      "n": 4683
+     }
+    ],
+    "3": [
+     {
+      "mean_pred": 0.00073,
+      "observed": 0.00149,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.00135,
+      "observed": 0.00171,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.00178,
+      "observed": 0.00427,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.00214,
+      "observed": 0.00192,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.00251,
+      "observed": 0.0032,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.00286,
+      "observed": 0.00214,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.00329,
+      "observed": 0.0047,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.00388,
+      "observed": 0.00384,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.00482,
+      "observed": 0.00235,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.00729,
+      "observed": 0.0047,
+      "n": 4683
+     }
+    ],
+    "4": [
+     {
+      "mean_pred": 0.07241,
+      "observed": 0.06533,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.08471,
+      "observed": 0.06981,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.09511,
+      "observed": 0.09436,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.10395,
+      "observed": 0.10397,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.11068,
+      "observed": 0.1155,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.11564,
+      "observed": 0.11723,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.12175,
+      "observed": 0.11915,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.12833,
+      "observed": 0.12236,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.13709,
+      "observed": 0.14094,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.15538,
+      "observed": 0.14606,
+      "n": 4683
+     }
+    ],
+    "6": [
+     {
+      "mean_pred": 0.03037,
+      "observed": 0.03416,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.03814,
+      "observed": 0.04569,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.04217,
+      "observed": 0.04291,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.04511,
+      "observed": 0.04441,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.0479,
+      "observed": 0.05252,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.05085,
+      "observed": 0.05531,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.05446,
+      "observed": 0.0583,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.05932,
+      "observed": 0.06214,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.06714,
+      "observed": 0.05595,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.0889,
+      "observed": 0.07581,
+      "n": 4683
+     }
+    ],
+    "wicket": [
+     {
+      "mean_pred": 0.03287,
+      "observed": 0.03138,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.0374,
+      "observed": 0.03672,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.04027,
+      "observed": 0.0427,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.043,
+      "observed": 0.05145,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.04562,
+      "observed": 0.04804,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.04841,
+      "observed": 0.05189,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.05099,
+      "observed": 0.04783,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.05405,
+      "observed": 0.05552,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.0582,
+      "observed": 0.05637,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.0688,
+      "observed": 0.06791,
+      "n": 4683
+     }
+    ],
+    "extra": [
+     {
+      "mean_pred": 0.02696,
+      "observed": 0.02946,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.03448,
+      "observed": 0.03523,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.0393,
+      "observed": 0.03672,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.04316,
+      "observed": 0.05273,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.04682,
+      "observed": 0.05615,
+      "n": 4684
+     },
+     {
+      "mean_pred": 0.05051,
+      "observed": 0.04869,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.05376,
+      "observed": 0.05936,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.05781,
+      "observed": 0.06406,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.06292,
+      "observed": 0.07089,
+      "n": 4683
+     },
+     {
+      "mean_pred": 0.07513,
+      "observed": 0.07773,
+      "n": 4683
+     }
+    ]
+   }
+  },
   "league_average": {
    "log_loss": 1.6197344620149736,
    "ece": 0.010646131153315924,
@@ -5381,11 +7178,25 @@
     ]
    }
   },
-  "bayes_minus_historical_logloss": {
-   "diff": -0.0668481666644108,
+  "bayes_minus_smoothed_logloss": {
+   "diff": -0.0011088427634689166,
    "ci95": [
-    -0.08189918322468587,
-    -0.05309877105207652
+    -0.0018816599963134533,
+    -0.00040392878218803414
+   ]
+  },
+  "bayes_minus_league_logloss": {
+   "diff": -0.014278521677978809,
+   "ci95": [
+    -0.016281366020942187,
+    -0.012489146591604647
+   ]
+  },
+  "bayes_minus_historical_logloss": {
+   "diff": -0.06684246838655271,
+   "ci95": [
+    -0.08189386360819982,
+    -0.05312916932887858
    ]
   },
   "bayes_beats_historical_logloss": true
