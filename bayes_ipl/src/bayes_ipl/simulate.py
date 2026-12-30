@@ -31,8 +31,16 @@ def pick_bowlers(xi: list[str], train: pd.DataFrame, n: int = 5) -> list[str]:
     return sorted(xi, key=lambda p: -int(c.get(p, 0)))[:n]
 
 
+def run_out_share(train: pd.DataFrame) -> float:
+    """Fraction of wickets in the training data that were run-outs (not credited to a bowler)."""
+    kinds = train.loc[train["y"] == W, "kind"]
+    return float((kinds == "run out").mean()) if len(kinds) else 0.0
+
+
 def simulate_innings(model: BayesModel, team: str, xi: list[str], bowlers: list[str],
-                     rng: np.random.Generator, target: int | None = None) -> Innings:
+                     rng: np.random.Generator, target: int | None = None,
+                     run_outs: float = 0.0) -> Innings:
+    """``run_outs``: chance that a wicket is a run-out. The striker is always the one out."""
     inn = Innings(team)
     inn.bat = {p: {"runs": 0, "balls": 0, "4s": 0, "6s": 0, "out": ""} for p in xi}
     inn.bowl = {b: {"balls": 0, "runs": 0, "wkts": 0} for b in bowlers}
@@ -56,8 +64,12 @@ def simulate_innings(model: BayesModel, team: str, xi: list[str], bowlers: list[
                 inn.bat[striker]["balls"] += 1
                 inn.bowl[bowler]["balls"] += 1
                 if k == W:
-                    inn.wickets += 1; inn.bowl[bowler]["wkts"] += 1
-                    inn.bat[striker]["out"] = f"b {bowler}"
+                    inn.wickets += 1
+                    if rng.random() < run_outs:
+                        inn.bat[striker]["out"] = "run out"
+                    else:
+                        inn.bowl[bowler]["wkts"] += 1
+                        inn.bat[striker]["out"] = f"b {bowler}"
                     if inn.wickets == 10 or nxt >= len(xi):
                         return inn
                     striker, nxt = xi[nxt], nxt + 1
@@ -99,8 +111,10 @@ def lineups(match_id: int):
 def simulate_match(model: BayesModel, train: pd.DataFrame, match_id: int, seed: int) -> str:
     t1, xi1, t2, xi2, venue, date = lineups(match_id)
     rng = np.random.default_rng(seed)
-    a = simulate_innings(model, t1, xi1, pick_bowlers(xi2, train), rng)
-    b = simulate_innings(model, t2, xi2, pick_bowlers(xi1, train), rng, target=a.runs + 1)
+    ro = run_out_share(train)
+    a = simulate_innings(model, t1, xi1, pick_bowlers(xi2, train), rng, run_outs=ro)
+    b = simulate_innings(model, t2, xi2, pick_bowlers(xi1, train), rng, target=a.runs + 1,
+                         run_outs=ro)
     if b.runs > a.runs:
         res = f"{t2} won by {10 - b.wickets} wickets"
     elif a.runs > b.runs:

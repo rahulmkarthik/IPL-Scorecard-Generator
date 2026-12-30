@@ -9,9 +9,9 @@ cd bayes_ipl && uv run ipl-bayes scorecard
 (first run fits the model on CPU, ~1 min, and caches the posterior in `artifacts/`; it simulates the 2022 final lineups, training only on deliveries before that match's date, with the same 1000/800 sampler settings and full history as the evaluation. `--match-id` picks another match.)
 Reproduce the evaluation: `uv run ipl-bayes compare` (defaults: test 2020-22, all earlier history, 1000/800; ~3 min CPU, writes `results/compare.json`).
 
-## What the current simulator does (plain English)
+## What the original simulator did (plain English)
 
-`IPL_scorecard_simulator.py` is not a ball-by-ball simulator. It (1) takes the venue's historical average team score and standard deviation, (2) draws one team total from a normal distribution, (3) splits that total across batters in proportion to each batter's career batting average, (4) splits 120 balls in proportion to strike rate, (5) splits wickets by each bowler's historical wicket count, and (6) hands out overs by a bowler "probability score" with a 4-over cap. Every player number is a raw historical average: a batter with 12 balls of history is trusted exactly as much as one with 3,000. It never produces probabilities for individual deliveries, so it cannot be scored with log loss directly; the comparison below expresses "historical averages" as ball-outcome probabilities.
+`legacy/IPL_scorecard_simulator.py` is not a ball-by-ball simulator. It (1) takes the venue's historical average team score and standard deviation, (2) draws one team total from a normal distribution, (3) splits that total across batters in proportion to each batter's career batting average, (4) splits 120 balls in proportion to strike rate, (5) splits wickets by each bowler's historical wicket count, and (6) hands out overs by a bowler "probability score" with a 4-over cap. Every player number is a raw historical average: a batter with 12 balls of history is trusted exactly as much as one with 3,000. It never produces probabilities for individual deliveries, so it cannot be scored with log loss directly; the comparison below expresses "historical averages" as ball-outcome probabilities.
 
 ## The model
 
@@ -22,7 +22,7 @@ Multinomial logit, "dot" as reference class k=0:
 
 The spreads `s_*` are learned, so how hard players are pulled to the league rate is decided by the data (partial pooling): a batter with few balls stays near league average, one with thousands moves away. Inference is NUTS (numpyro/JAX, CPU, 1 chain; 1000 warmup / 800 draws), no divergences in any fold. Unseen players get z=0 (the model's median player).
 
-Baselines: **smoothed_average** = add-k shrinkage of each player toward the league rate; **historical_average** = each player's raw career outcome rates combined as `p_bat * p_bowl / p_league` (floor 1e-3 for zero counts; league rate if the player is unseen) — the current simulator's "trust the raw average" logic as probabilities; **league_average** = one fixed distribution.
+Baselines: **smoothed_average** = add-k shrinkage of each player toward the league rate; **historical_average** = each player's raw career outcome rates combined as `p_bat * p_bowl / p_league` (floor 1e-3 for zero counts; league rate if the player is unseen) — the original simulator's "trust the raw average" logic as probabilities; **league_average** = one fixed distribution.
 
 ## Result: did the Bayesian model beat the averages?
 
@@ -32,9 +32,9 @@ Expanding-window, split by date: train on everything before 1 Jan of the test ye
 
 | Method | Log loss | Calibration error (ECE) |
 |---|---|---|
-| **Bayesian hierarchical** | **1.6055** | 0.0088 |
+| **Bayesian hierarchical** | **1.6055** | **0.0088** |
 | Smoothed average (add-k shrinkage toward league, k tuned on the last training year) | 1.6066 | 0.0111 |
-| League average (constant) | 1.6197 | **0.0106** |
+| League average (constant) | 1.6197 | 0.0106 |
 | Historical average (raw, unsmoothed) | 1.6723 | 0.0234 |
 
 - Bayes − raw historical: −0.067 nats/ball (95% CI −0.082 to −0.053); largest for batters with <200 training balls.
@@ -43,7 +43,7 @@ Expanding-window, split by date: train on everything before 1 Jan of the test ye
 - Calibration: differences are small and not consistent. Pooled ECE favours Bayes, but in 2022 the league average is better calibrated (0.0116 vs 0.0148) and the pooled figure is lower than every per-fold figure (binning effect). No CI on ECE; treat calibration as "comparable", not "better".
 - Sampler: 1 chain, 1000 warmup / 800 draws, 0 divergences; hyperparameter split-R-hat <= 1.02 and minimum ESS 84-188 per fold. Adequate for means, thin for tails. (An earlier 500/300 run had R-hat up to 1.26 and ESS 14; log loss was the same to 3 decimals.)
 
-Limitations: no venue, innings, over-phase, or match-state effects; player effects are static within the window; the raw "historical average" baseline is an *interpretation* of the current simulator as ball probabilities (the simulator itself works with team totals, not ball rates), so the 0.067 gap overstates the practical gain and the smoothed baseline is the fair comparison; unseen players are set to z=0 (the model's median player, softmax(alpha)), not averaged over z~N(0,1), which probably understates rare outcomes for newcomers (7-11% of test balls have an unseen batter); one chain only; extras are simulated as +1 run off a non-counted ball; every wicket is printed as "b bowler" (run-outs included); bootstrap blocks are not aligned to matches; the simulator picks the top-5 bowlers by training volume with simple rotation, not real captaincy.
+Limitations: no venue, innings, over-phase, or match-state effects; player effects are static within the window; the raw "historical average" baseline is an *interpretation* of the original simulator as ball probabilities (the simulator itself works with team totals, not ball rates), so the 0.067 gap overstates the practical gain and the smoothed baseline is the fair comparison; unseen players are set to z=0 (the model's median player, softmax(alpha)), not averaged over z~N(0,1), which probably understates rare outcomes for newcomers (7-11% of test balls have an unseen batter); one chain only; extras are simulated as +1 run off a non-counted ball; every wicket is printed as "b bowler" (run-outs included); bootstrap blocks are not aligned to matches; the simulator picks the top-5 bowlers by training volume with simple rotation, not real captaincy.
 
 ## Data provenance and redistribution
 

@@ -1,4 +1,4 @@
-"""Historical-average baseline: the logic of the current simulator expressed as ball-outcome
+"""Historical-average baseline: the logic of the original simulator expressed as ball-outcome
 probabilities. Each player's raw career rates (no shrinkage) are combined multiplicatively with
 the league rate (p ∝ p_bat * p_bowl / p_league). Players never seen get the league rate."""
 from __future__ import annotations

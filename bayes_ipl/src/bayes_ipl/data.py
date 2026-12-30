@@ -32,7 +32,7 @@ def outcome_class(df: pd.DataFrame) -> np.ndarray:
 
 def load_balls(datasets: Path | None = None) -> pd.DataFrame:
     """Ball-by-ball 2008-2022 joined to match dates. Columns: date, year, match_id, batter,
-    bowler, y (class index). Sorted by date."""
+    bowler, y (class index), kind (dismissal type, NaN if none). Sorted by date."""
     d = Path(datasets) if datasets else DATASETS
     balls = pd.read_csv(
         d / "IPL_Ball_by_Ball_2008_2022.csv",
@@ -55,6 +55,7 @@ def load_balls(datasets: Path | None = None) -> pd.DataFrame:
             "batter": balls["batter"].astype(str),
             "bowler": balls["bowler"].astype(str),
             "y": outcome_class(balls),
+            "kind": balls["kind"],
         }
     )
     return out.sort_values(["date", "match_id", "innings", "over", "ball"]).reset_index(drop=True)

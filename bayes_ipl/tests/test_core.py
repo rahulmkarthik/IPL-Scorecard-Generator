@@ -90,6 +90,19 @@ def test_simulate_innings_is_consistent_and_deterministic():
     assert "Batter" in simulate.format_innings(inn)
 
 
+def test_run_outs_are_not_credited_to_bowlers():
+    df = _balls(1500)
+    bm = model.fit(df, warmup=100, draws=50, seed=2)
+    xi = ["A", "B", "C", "RARE"] + [f"P{i}" for i in range(7)]
+    args = (bm, "T", xi, ["X", "Y", "P1", "P2", "P3"])
+    inn = simulate.simulate_innings(*args, np.random.default_rng(3), run_outs=1.0)
+    assert inn.wickets > 0 and sum(b["wkts"] for b in inn.bowl.values()) == 0
+    inn = simulate.simulate_innings(*args, np.random.default_rng(3), run_outs=0.0)
+    assert sum(b["wkts"] for b in inn.bowl.values()) == inn.wickets
+    t = pd.DataFrame({"y": [6, 6, 6, 6, 0], "kind": ["run out", "caught", "bowled", "lbw", None]})
+    assert simulate.run_out_share(t) == 0.25
+
+
 def test_train_before_excludes_match_date_and_later():
     from bayes_ipl.data import train_before
     df = _balls()
