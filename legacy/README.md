@@ -14,5 +14,5 @@ Problems found in `IPL_scorecard_simulator.py`:
 | Economy leaves out all extras | Wides and no-balls count against a bowler, so economy is too low |
 | `~isna().astype(int)` for the 2023 data | The wicket flag is -2 or -1 instead of 0 or 1 |
 | 1 is added to every innings total | Totals are one run too high |
-| Team total drawn from a venue average, then split by career averages | Not a ball-by-ball simulation, and players with few balls get extreme values |
+| Team total drawn from a venue average, afresh for each batter, who gets a share by career average | Not a ball-by-ball simulation, and players with few balls get extreme values |
 | Averages use every season, including later ones | A past match is simulated with information from after it |

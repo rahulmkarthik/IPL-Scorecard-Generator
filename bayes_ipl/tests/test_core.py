@@ -214,3 +214,36 @@ def test_scorecard_lists_a_batter_who_never_faced():
     inn = simulate.simulate_innings(bm, "T", xi, xi[-5:], np.random.default_rng(1), target=1)
     assert "\nB " in simulate.format_innings(inn) and "P0 " not in simulate.format_innings(inn).split(
         "Bowler")[0]
+
+
+def test_draws_are_spread_over_the_chain_and_survive_a_save(tmp_path):
+    import pytest
+    alpha = np.zeros((10, K - 1))
+    alpha[:, 0] = np.arange(10)
+    zero = np.zeros((10, 1, K - 1))
+    bm = model.BayesModel(["A"], ["X"], alpha, alpha * 0, alpha * 0, zero, zero, {})
+    ends = np.mean([np.exp(a) / (np.exp(a) + K - 1) for a in (0, 9)])
+    assert np.isclose(bm.predict_pairs(["A"], ["X"], draws=2)[0, 1], ends)
+    with pytest.raises(ValueError, match="at least 1"):
+        bm.predict_pairs(["A"], ["X"], draws=0)
+    bm.save(tmp_path / "m.npz")
+    again = model.BayesModel.load(tmp_path / "m.npz")
+    assert np.allclose(again.predict_pairs(["A"], ["X"]), bm.predict_pairs(["A"], ["X"]))
+
+
+def test_no_batter_comes_in_after_the_last_ball():
+    class Stub:
+        def predict_pairs(self, batters, bowlers):
+            p = np.zeros((1, K))
+            p[0, 0], p[0, 6] = 0.95, 0.05
+            return p
+
+    xi, seen = [f"P{i}" for i in range(11)], 0
+    for seed in range(400):
+        inn = simulate.simulate_innings(Stub(), "T", xi, xi[-5:], np.random.default_rng(seed))
+        came_in = sum(b["in"] for b in inn.bat.values())
+        if inn.wickets < 10 and came_in == inn.wickets + 1:
+            seen += 1  # wicket on the last ball: nobody replaces the batter
+        elif inn.wickets < 10:
+            assert came_in == inn.wickets + 2
+    assert seen > 0

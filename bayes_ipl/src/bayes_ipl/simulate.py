@@ -102,7 +102,7 @@ def simulate_innings(model: BayesModel, team: str, xi: list[str], bowlers: list[
                     else:
                         inn.bowl[bowler]["wkts"] += 1
                         inn.bat[striker]["out"] = f"b {bowler}"
-                    if inn.wickets == 10 or nxt >= len(xi):
+                    if inn.wickets == 10 or nxt >= len(xi) or inn.balls == 120:
                         return inn
                     striker, nxt = xi[nxt], nxt + 1
                     inn.bat[striker]["in"] = True

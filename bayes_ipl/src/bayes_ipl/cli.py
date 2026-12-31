@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -34,7 +35,7 @@ def cmd_scorecard(a):
         print(f"Fitting hierarchical model on {len(train)} balls (CPU NUTS)...", flush=True)
         bm = model.fit(train, warmup=a.warmup, draws=a.draws, seed=a.fit_seed)
         ARTIFACTS.mkdir(exist_ok=True)
-        tmp = path.with_suffix(".tmp.npz")
+        tmp = path.with_suffix(f".{os.getpid()}.tmp.npz")
         bm.save(tmp)
         tmp.replace(path)  # an interrupted save must not leave a broken cache
     print(simulate_match(bm, train, a.match_id, a.seed))

@@ -59,6 +59,8 @@ class BayesModel:
 
     def predict_pairs(self, batters, bowlers, draws: int | None = None) -> np.ndarray:
         bi, wi = self._index(batters, self.batters), self._index(bowlers, self.bowlers)
+        if draws is not None and draws < 1:
+            raise ValueError("draws must be at least 1")
         total = self.alpha.shape[0]
         S = total if draws is None else min(draws, total)
         out = np.zeros((len(bi), K))
