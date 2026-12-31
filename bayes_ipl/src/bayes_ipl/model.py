@@ -49,18 +49,20 @@ class BayesModel:
 
     def _index(self, names, lookup):
         idx = {n: i for i, n in enumerate(lookup)}
-        return np.array([idx.get(n, -1) for n in names])
+        return np.array([idx.get(n, -1) for n in names], dtype=int)
 
     def predict(self, df: pd.DataFrame, draws: int | None = None) -> np.ndarray:
         """Posterior-predictive outcome probabilities (mean over draws of the softmax).
-        Players not seen in training get z = 0, i.e. the league-level distribution."""
+        Players not seen in training get z = 0, i.e. the model's median player.
+        ``draws`` uses that many draws spread evenly over the chain."""
         return self.predict_pairs(df["batter"].to_numpy(), df["bowler"].to_numpy(), draws)
 
     def predict_pairs(self, batters, bowlers, draws: int | None = None) -> np.ndarray:
         bi, wi = self._index(batters, self.batters), self._index(bowlers, self.bowlers)
-        S = self.alpha.shape[0] if draws is None else min(draws, self.alpha.shape[0])
+        total = self.alpha.shape[0]
+        S = total if draws is None else min(draws, total)
         out = np.zeros((len(bi), K))
-        for s in range(S):
+        for s in np.linspace(0, total - 1, S).round().astype(int):
             zb = np.where(bi[:, None] >= 0, self.z_bat[s][bi], 0.0)
             zw = np.where(wi[:, None] >= 0, self.z_bowl[s][wi], 0.0)
             eta = self.alpha[s] + self.s_bat[s] * zb + self.s_bowl[s] * zw
@@ -84,9 +86,26 @@ class BayesModel:
                    f["z_bat"].astype(float), f["z_bowl"].astype(float), {})
 
 
-def fit(train: pd.DataFrame, warmup: int = 300, draws: int = 200, seed: int = 0,
-        min_balls: int = 1) -> BayesModel:
-    """Fit on CPU. `min_balls` is kept at 1: sparse players are the point of partial pooling."""
+def _player_convergence(s, spread, z):
+    """Worst cases over the player effects ``spread * z``, the quantity the model uses, and over
+    raw ``z``. Undefined (constant) entries are counted, not skipped."""
+    out = {}
+    for label, x in (("effect", s[spread][:, None, :] * s[z]), ("z", s[z])):
+        ess = np.asarray(effective_sample_size(x[None])).ravel()
+        rhat = np.asarray(split_gelman_rubin(x[None])).ravel()
+        out[label] = {
+            "n": int(ess.size), "n_undefined": int(np.sum(~np.isfinite(ess) | ~np.isfinite(rhat))),
+            "min_ess": float(np.nanmin(ess)), "p5_ess": float(np.nanpercentile(ess, 5)),
+            "max_split_rhat": float(np.nanmax(rhat)),
+            "p99_split_rhat": float(np.nanpercentile(rhat, 99)),
+            "n_rhat_above_1_05": int(np.sum(rhat > 1.05))}
+    return out
+
+
+def fit(train: pd.DataFrame, warmup: int = 300, draws: int = 200, seed: int = 0) -> BayesModel:
+    """Fit on CPU. Players with few balls are kept: they are the point of partial pooling."""
+    if train.empty:
+        raise ValueError("no training deliveries")
     jax.config.update("jax_platform_name", "cpu")
     batters = sorted(train["batter"].unique())
     bowlers = sorted(train["bowler"].unique())
@@ -109,11 +128,8 @@ def fit(train: pd.DataFrame, warmup: int = 300, draws: int = 200, seed: int = 0,
         chain = s[name][None]  # (1 chain, draws, K-1); R-hat is the split-chain version
         conv[name] = {"min_ess": float(np.min(effective_sample_size(chain))),
                       "max_split_rhat": float(np.max(split_gelman_rubin(chain)))}
-    for name in ("z_bat", "z_bowl"):  # thousands of player effects: report the weak tail
-        ess = np.asarray(effective_sample_size(s[name][None])).ravel()
-        rhat = np.asarray(split_gelman_rubin(s[name][None])).ravel()
-        conv[name] = {"p5_ess": float(np.nanpercentile(ess, 5)),
-                      "p99_split_rhat": float(np.nanpercentile(rhat, 99))}
+    conv["batters"] = _player_convergence(s, "s_bat", "z_bat")
+    conv["bowlers"] = _player_convergence(s, "s_bowl", "z_bowl")
     diag = {"convergence": conv,
         "n_balls": len(train), "n_pairs": len(agg), "n_batters": len(batters),
         "n_bowlers": len(bowlers), "divergences": int(np.sum(extra["diverging"])),

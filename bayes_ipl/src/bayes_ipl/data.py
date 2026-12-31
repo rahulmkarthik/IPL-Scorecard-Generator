@@ -9,15 +9,16 @@ import pandas as pd
 CLASSES = ["dot", "1", "2", "3", "4", "6", "wicket", "extra"]
 K = len(CLASSES)
 DATASETS = Path(__file__).resolve().parents[3] / "Datasets"
-RETIRED = {"retired hurt", "retired out"}
+RETIRED = {"retired hurt"}  # not out; "retired out" is a wicket
 
 
 def outcome_class(df: pd.DataFrame) -> np.ndarray:
     """Return the class index per delivery.
 
-    Wicket (excluding retirements) beats everything; any wide/no-ball/bye/leg-bye/penalty
+    Wicket (not "retired hurt") beats everything; any wide/no-ball/bye/leg-bye/penalty
     delivery is "extra" (the bat-run detail on a no-ball is dropped); otherwise bat runs
-    0/1/2/3(or 5)/4/6.
+    0/1/2/3(or 5)/4/6. Run-outs count as wickets for the striker and bowler, and any runs completed
+    on a wicket ball are dropped (both listed in the README).
     """
     wicket = (df["isWicketDelivery"] == 1) & ~df["kind"].isin(RETIRED)
     extra = df["extra_type"].notna()
@@ -79,6 +80,6 @@ def split_by_date(df: pd.DataFrame, test_year: int, train_years: int | None):
 def train_before(df: pd.DataFrame, cutoff: pd.Timestamp, train_years: int | None = None):
     """All deliveries strictly before `cutoff` (optionally only the last `train_years` years)."""
     train = df[df["date"] < cutoff]
-    if train_years:
+    if train_years and train_years > 0:  # 0/None = all earlier history
         train = train[train["date"] >= cutoff - pd.DateOffset(years=train_years)]
     return train

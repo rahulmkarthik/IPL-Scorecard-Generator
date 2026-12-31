@@ -23,10 +23,11 @@ Tested on 46,835 balls from 2020 to 2022, always training on earlier seasons onl
 |---|---|
 | **This model** | **1.6055** |
 | Simple smoothed average | 1.6066 |
-| League average for everyone | 1.6197 |
+| League average for everyone | 1.6198 |
 | Raw career averages | 1.6723 |
 
-It clearly beats raw averages. Its lead over a simple smoothed average is real but tiny.
+It clearly beats raw averages. Its lead over a simple smoothed average is tiny, and its
+probabilities are no better calibrated than a flat league average.
 
 ## Limits
 

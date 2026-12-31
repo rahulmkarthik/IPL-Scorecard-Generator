@@ -38,7 +38,8 @@ class HistoricalAverage:
         for i, (b, w) in enumerate(zip(df["batter"], df["bowler"])):
             p = cache.get((b, w))
             if p is None:
-                p = self._p(self.bat, b) * self._p(self.bowl, w) / self.league
+                p = self._p(self.bat, b) * self._p(self.bowl, w)
+                p = np.divide(p, self.league, out=np.zeros(K), where=self.league > 0)
                 p = p / p.sum()
                 cache[(b, w)] = p
             out[i] = p

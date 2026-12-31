@@ -8,8 +8,9 @@ Problems found in `IPL_scorecard_simulator.py`:
 
 | Problem | Effect |
 |---|---|
-| A misplaced bracket in the wides and no-balls filter (`(a) | b == c`) | Economy, bowling strike rate and extras per over count wides and no-balls as legal balls. For JJ Bumrah, 0 were excluded instead of 93 |
+| A misplaced bracket in the wides and no-balls filter (`(a) | b == c`) | Economy, bowling strike rate and wides-and-no-balls per over count wides and no-balls as legal balls. For JJ Bumrah, 0 were excluded instead of 93 |
 | Every wicket on a bowler's delivery is credited to the bowler | Run-outs are included: 161 instead of 148 for Bumrah |
+| Match totals have one row per innings and are merged on match ID only | Every ball appears once per innings, so usually twice. Counts such as wickets are doubled; most ratios are not. The Bumrah figures above are true counts, without this doubling |
 | Economy leaves out all extras | Wides and no-balls count against a bowler, so economy is too low |
 | `~isna().astype(int)` for the 2023 data | The wicket flag is -2 or -1 instead of 0 or 1 |
 | 1 is added to every innings total | Totals are one run too high |

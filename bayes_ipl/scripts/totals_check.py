@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 from bayes_ipl import model, simulate
-from bayes_ipl.data import DATASETS, load_balls, train_before
+from bayes_ipl.data import DATASETS, RETIRED, load_balls, train_before
 
 RUNS_PER_MATCH = 20
 
@@ -15,7 +15,7 @@ exact, cache = bm.predict_pairs, {}
 def cached(batters, bowlers):
     key = (batters[0], bowlers[0])
     if key not in cache:
-        cache[key] = exact(batters, bowlers, 100)
+        cache[key] = exact(batters, bowlers)
     return cache[key]
 
 
@@ -34,8 +34,9 @@ for i in ids:
         sim.append((n.runs, n.wickets, n.extras))
 
 balls = pd.read_csv(DATASETS / "IPL_Ball_by_Ball_2008_2022.csv", na_values=["NA"])
+balls["wicket"] = (balls["isWicketDelivery"] == 1) & ~balls["kind"].isin(RETIRED)
 g = balls[(balls["innings"] == 1) & balls["ID"].isin(ids)].groupby("ID")
-real = g.agg(runs=("total_run", "sum"), wickets=("isWicketDelivery", "sum"),
+real = g.agg(runs=("total_run", "sum"), wickets=("wicket", "sum"),
              extras=("extras_run", "sum"))
 side = g["BattingTeam"].first()
 print(f"{len(ids)} matches; side batting first agrees in {sum(side[i] == first_side[i] for i in ids)}")

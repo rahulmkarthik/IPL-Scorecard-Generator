@@ -27,9 +27,10 @@ class Innings:
 
 
 def pick_bowlers(xi: list[str], train: pd.DataFrame, n: int = 5) -> list[str]:
-    """The n players of the XI with the most balls bowled in the training data."""
+    """The n players of the XI with the most balls bowled in the training data. Ties (newcomers with
+    none) go to the end of the batting order, where specialist bowlers bat."""
     c = train["bowler"].value_counts()
-    return sorted(xi, key=lambda p: -int(c.get(p, 0)))[:n]
+    return sorted(xi, key=lambda p: (-int(c.get(p, 0)), -xi.index(p)))[:n]
 
 
 def run_out_share(train: pd.DataFrame) -> float:
@@ -52,12 +53,15 @@ def simulate_innings(model: BayesModel, team: str, xi: list[str], bowlers: list[
                      run_outs: float = 0.0, extras=None) -> Innings:
     """``run_outs``: chance that a wicket is a run-out. The striker is always the one out.
     ``extras``: an ``extras_table``; without it every extra is a one-run wide."""
+    if len(set(bowlers)) < 5 or len(xi) < 2:
+        raise ValueError("need at least 5 bowlers (4 overs each) and 2 batters")
     kinds, freq = extras if extras is not None else ([("wides", 1, 0)], np.ones(1))
     inn = Innings(team)
-    inn.bat = {p: {"runs": 0, "balls": 0, "4s": 0, "6s": 0, "out": ""} for p in xi}
+    inn.bat = {p: {"runs": 0, "balls": 0, "4s": 0, "6s": 0, "out": "", "in": False} for p in xi}
     inn.bowl = {b: {"balls": 0, "runs": 0, "wkts": 0} for b in bowlers}
     pcache: dict[tuple[str, str], np.ndarray] = {}
     striker, non, nxt = xi[0], xi[1], 2
+    inn.bat[striker]["in"] = inn.bat[non]["in"] = True
     last = None
     for over in range(20):
         avail = [b for b in bowlers if b != last and inn.bowl[b]["balls"] < 24]
@@ -76,7 +80,8 @@ def simulate_innings(model: BayesModel, team: str, xi: list[str], bowlers: list[
                 inn.bat[striker]["4s"] += int(bat == 4)
                 inn.bat[striker]["6s"] += int(bat == 6)
                 if kind in NO_BALL_COUNT:
-                    inn.bowl[bowler]["runs"] += ex + bat
+                    # byes run off a no-ball are extras but are not charged to the bowler
+                    inn.bowl[bowler]["runs"] += (1 if kind == "noballs" else ex) + bat
                     ran = ex - 1 + bat  # the first run is the penalty, not a run between wickets
                     inn.bat[striker]["balls"] += int(kind == "noballs")
                 else:  # bye or leg-bye: legal ball, runs not charged to the bowler
@@ -100,6 +105,7 @@ def simulate_innings(model: BayesModel, team: str, xi: list[str], bowlers: list[
                     if inn.wickets == 10 or nxt >= len(xi):
                         return inn
                     striker, nxt = xi[nxt], nxt + 1
+                    inn.bat[striker]["in"] = True
                 else:
                     r = RUNS[k]
                     inn.runs += r; inn.bowl[bowler]["runs"] += r
@@ -119,7 +125,7 @@ def format_innings(inn: Innings) -> str:
     head += f"extras {inn.extras})"
     lines = [head, f"{'Batter':<20}{'R':>4}{'B':>5}{'4s':>4}{'6s':>4}  Out"]
     for p, s in inn.bat.items():
-        if s["balls"] or s["out"]:
+        if s["in"]:
             out = s["out"] or "not out"
             lines.append(f"{p:<20}{s['runs']:>4}{s['balls']:>5}{s['4s']:>4}{s['6s']:>4}  {out}")
     lines.append(f"{'Bowler':<20}{'O':>5}{'R':>5}{'W':>3}")
