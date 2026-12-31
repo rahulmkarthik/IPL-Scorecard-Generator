@@ -1,0 +1,22 @@
+[project]
+name = "bayes-ipl"
+version = "0.1.0"
+description = "Hierarchical Bayesian ball-outcome model for IPL, compared against historical averages"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "jax", "numpyro"]
+
+[project.scripts]
+ipl-bayes = "bayes_ipl.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bayes_ipl"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Handoff: c4-bayesian-hierarchical</title>
+<style>body{font:16px/1.5 system-ui;max-width:820px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px 10px}code{background:#eee;padding:1px 4px}</style></head><body>
+<h1>C4: make "Bayesian" true for IPL-Scorecard-Generator</h1>
+<h2>Plain-English summary</h2>
+<p>The old simulator gives each batter a share of a randomly drawn team total, using raw career averages; it never models individual balls. I added a self-contained uv package <code>bayes_ipl/</code> with a hierarchical Bayesian model of ball outcomes (dot, 1, 2, 3, 4, 6, wicket, extra). Each batter and bowler has an effect that is partly pooled: players with few balls are pulled toward the league average, players with many balls are not. It is fit with NUTS on CPU, scored on seasons held out by date, and used to simulate a ball-by-ball scorecard. The old code is in <code>legacy/</code>, unchanged.</p>
+<p><b>Honest verdict:</b> the Bayesian model beats raw historical averages clearly, beats a flat league rate by ~0.014 nats/ball, and beats a simple add-k smoothed average by only ~0.001. Most of the gain is shrinkage itself.</p>
+<h2>Verification evidence</h2>
+<ul><li><code>uv run ruff check .</code>: all checks passed. <code>uv run pytest</code>: 19 passed (offline, synthetic data).</li>
+<li>Held-out by date (train before 1 Jan of test year; test 2020, 2021, 2022; 46,835 balls):</li></ul>
+<table><tr><th>Method</th><th>Log loss</th><th>ECE</th></tr>
+<tr><td>Bayesian hierarchical</td><td>1.6055</td><td>0.0087</td></tr><tr><td>Smoothed average</td><td>1.6066</td><td>0.0111</td></tr>
+<tr><td>League average</td><td>1.6198</td><td>0.0088</td></tr><tr><td>Raw historical average</td><td>1.6723</td><td>0.0235</td></tr></table>
+<p>Bayes minus raw: -0.067 (CI -0.084, -0.053). Minus smoothed: -0.0011 (CI -0.0019, -0.0004). Minus league: -0.0143 (CI -0.0163, -0.0123). Sampler: 0 divergences, split-R-hat &lt;= 1.02 everywhere; min ESS 84-125 for shared parameters, 194-393 for player effects (one chain). Full numbers: <code>bayes_ipl/results/compare.json</code>.</p>
+<p><b>Reviews:</b> the Gemini Neon review could not run (quota exhausted, HTTP 429, resets in ~4.5 h). Interim Opus Pass 2: 0 HIGH, 6 MED. Fixed: scorecard leakage for earlier matches (cutoff is now the match date), scorecard/evaluation settings mismatch, added a smoothed baseline, added R-hat/ESS, corrected calibration and baseline claims. Disclosed: unseen-player z=0, extras/wicket simplifications.</p>
+<h2>Data provenance</h2><p>Repo CSV origins are not recorded. Used files look like the Kaggle IPL 2008-2022 dataset, which derives from Cricsheet (unverified). Cricsheet data is ODC-By 1.0 (attribution required, redistribution allowed). Redistribution of the repo copies is therefore unconfirmed; no data was added. The 20 MB ball-by-ball CSV already exceeds the 10 MB guideline.</p>
+<h2>Concept reference</h2><ul>
+<li><b>Partial pooling</b>: estimate each player's effect while borrowing strength from the group; small samples shrink toward the mean.</li>
+<li><b>Multinomial logit</b>: softmax over class scores; one class is the reference.</li>
+<li><b>NUTS</b>: an adaptive Hamiltonian Monte Carlo sampler. <b>R-hat / ESS</b>: convergence and effective sample size.</li>
+<li><b>Log loss</b>: mean -log(probability given to the true outcome). <b>ECE</b>: average gap between predicted and observed frequency across probability bins.</li></ul>
+<h2>Manual test command</h2><p><code>cd bayes_ipl &amp;&amp; uv run ipl-bayes scorecard</code></p>
+<h2>Next thread starts here</h2><ul>
+<li><b>Branch:</b> c4-bayesian-hierarchical</li><li><b>Last commit:</b> see <code>git log -1</code> on the branch</li>
+<li><b>Done:</b> package, evaluation, scorecard CLI, tests, READMEs, interim Opus review.</li>
+<li><b>Open:</b> confirm CSV origins; human merge decision.</li>
+<li><b>Gotchas:</b> <code>uv sync --reinstall-package bayes-ipl</code> if the import fails; <code>mps-run</code> is a zsh function (use <code>zsh -ic</code>); venv and <code>artifacts/</code> are gitignored.</li></ul>
+<h2>Update 2026-12-30</h2><ul>
+<li>The Bayesian model is now the main simulator. The original code moved to <code>legacy/</code> with a list of its errors.</li>
+<li>Second interim same-family review (Opus): PASS, 0 HIGH, 5 MEDIUM, all fixed: byes and leg-byes are legal balls, the toss sets the batting order, saved fits are tied to the data and model version, tuning refuses a single training year, player-effect convergence is reported.</li>
+<li>12 tests pass, ruff clean. The evaluation was re-run and its scores are unchanged.</li>
+<li>New check: simulated 2022 first innings average 158 runs against 171 in reality; wickets match.</li></ul>
+<h2>Update 2026-12-31: cross-family review</h2><ul>
+<li>Gemini Neon, first full pass: 2 HIGH, 6 MEDIUM, 4 LOW. All fixed or disclosed; evaluation and totals check re-run.</li>
+<li><b>Calibration claim withdrawn.</b> The ECE split equal predictions across bins, which inflated the league average. Corrected, pooled ECE is tied and the league average is better in each year.</li>
+<li><b>Convergence claim corrected.</b> It now gives worst cases over all player effects, not percentiles.</li>
+<li>Also: intervals resample whole matches; "retired out" is a wicket; posterior draws are spread over the chain; newcomer bowlers are picked from the tail; byes off a no-ball are not charged to the bowler; the saved-fit cache is written atomically.</li>
+<li>Second Neon pass: 0 HIGH, 2 MEDIUM, 5 LOW; small corrections applied.</li></ul>
+</body></html>

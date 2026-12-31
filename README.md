@@ -1,69 +1,41 @@
-IPL Scorecard Simulator
+# IPL Scorecard Simulator
 
-AMS561: Introduction to Computational Science – Final Project
-Prepared and presented by Rahul Karthik (SB ID: 115691575)
+Simulates Indian Premier League (T20 cricket) scorecards ball by ball with a hierarchical Bayesian
+model. Began as the final project for AMS561, Introduction to Computational Science.
 
-📜 Overview
+```
+cd bayes_ipl && uv run ipl-bayes scorecard
+```
 
-This project implements a statistical and probability-based simulator for Indian Premier League (IPL) T20 matches. It predicts player scores, wickets, extras, and the overall match outcome to generate realistic match scorecards. While a machine learning approach was initially explored, it was later discarded due to the complexity of encoding categorical variables. (An experimental ML notebook is included but is not relevant to the core project.)
+The first run fits the model (about a minute on a CPU). Options and method: [`bayes_ipl/README.md`](bayes_ipl/README.md).
 
-🏏 Background: T20 Cricket & the IPL
+## How it works
 
-Cricket is a bat-and-ball sport similar to baseball, played in several formats—Test, ODI, and T20. Since 2008, the Indian Premier League (IPL) has become the world’s biggest T20 franchise league. This project focuses on simulating T20 match scorecards and outcomes using data-driven statistical methods.
+Each ball ends in one of eight ways: dot, 1, 2, 3, 4, 6, wicket or extra. The chances depend on the
+batter and the bowler. Players with few balls are pulled towards the league average; players with
+many are not. A match is simulated using only balls bowled before its date.
 
-🎯 Project Scope
+## How good is it?
 
-Datasets: Comprehensive ball-by-ball, match details, and result data from past IPL seasons.
+Tested on 46,835 balls from 2020 to 2022, always training on earlier seasons only. Lower is better.
 
-Goal: Simulate realistic IPL matches and produce scorecards.
+| Method | Log loss per ball |
+|---|---|
+| **This model** | **1.6055** |
+| Simple smoothed average | 1.6066 |
+| League average for everyone | 1.6198 |
+| Raw career averages | 1.6723 |
 
-Approach:
+It clearly beats raw averages. Its lead over a simple smoothed average is tiny, and its
+probabilities are no better calibrated than a flat league average.
 
-Statistical and probability-based models to compute most probable scores given venue and playing teams.
+## Limits
 
-Distribute runs, wickets, and extras across players based on historical averages and strike rates.
+Simulated first innings for 2022 average 158 runs; real ones averaged 171. Wickets match (6.1 each). The
+model has no venue, innings, phase-of-play or match-situation effects. The origin of the CSV files in
+`Datasets/` is not recorded; see the data section of the package README.
 
-Assign overs to bowlers based on historical patterns.
+## The original project
 
-🛠 Features
-Scorecard Simulator
-
-Predicts total team scores and wickets using venue + team statistics.
-
-Assigns runs, wickets, and extras to individual players based on their career and venue-specific stats.
-
-Allocates overs to bowlers following historical bowling patterns.
-
-Produces simulated match scorecards.
-
-Example simulated scorecards: CSK vs DC, SRH vs GT.
-
-Experimental ML Notebook (Optional)
-
-Contains an unused machine-learning attempt (Logistic Regression & SVM).
-
-Retained for reference but not part of the main simulator.
-
-📚 Implementation Details
-
-Python classes for batting, bowling, and venue statistics.
-
-Data manipulation using NumPy and pandas.
-
-Basic probability and statistical techniques to compute outcomes.
-
-⚠️ Limitations
-
-Does not predict fall of wickets or wicket types.
-
-No functionality for all-outs or super overs.
-
-Does not account for individual batter–bowler matchups or tactical changes mid-game.
-
-💡 Key Learnings
-
-Data extraction and processing of large cricket datasets.
-
-Application of statistical and probability-based methods for score prediction.
-
-Writing reusable classes and functions for performance metrics and venue stats.
+The first simulator and the machine-learning notebooks are in [`legacy/`](legacy/README.md), with a list of
+the errors found in them. They are not used any more.
